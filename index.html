@@ -461,6 +461,17 @@ main { padding-block: 26px 48px; min-height: 60vh; }
 .exam-q .meta { font-size: 12px; color: var(--muted); font-weight: 600; }
 .exam-q h3 { margin: 4px 0 12px; font-size: 16px; line-height: 1.4; }
 
+/* Preguntas con foto */
+.qimg { display: block; margin: 0 0 14px; }
+.qimg img { display: block; max-width: 100%; max-height: 300px; width: auto; height: auto; margin: 0 auto;
+  background: #fff; padding: 8px; border: 1px solid var(--line); border-radius: 14px; }
+.exam-q .qimg img { max-height: 240px; margin: 0; }
+.rev .qimg img { max-height: 130px; margin: 6px 0; padding: 4px; }
+.flash .qimg img { max-height: 170px; }
+.qcredit { display: block; margin-top: 4px; font-size: 11px; font-weight: 400; color: var(--muted); text-align: center; }
+.pic-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
+  background: var(--pop-soft); color: var(--pop-ink); vertical-align: middle; margin-left: 6px; }
+
 /* Repaso express: tarjetas */
 .flash-wrap { max-width: 640px; margin: 0 auto; text-align: center; }
 .flash {
@@ -1059,9 +1070,62 @@ TOPICS.forEach(t => {
   t.qs = t.qs.concat(ex.qs || []);
 });
 
+/* ===== PREGUNTAS CON IMAGEN: ¿qué es esto? =====
+   Esquemas propios (img/*.svg) e imágenes 3D de Anatomography/BodyParts3D (Wikimedia Commons, CC BY-SA 2.1 JP). */
+const CC = 'Imagen: Anatomography (BodyParts3D), Wikimedia Commons, CC BY-SA 2.1 JP';
+const PHOTO_QS = {
+  '1.1': [
+    { img: 'img/plano_sagital.svg', q: '¿Qué plano anatómico marca la línea discontinua?', o: ['Plano sagital (o medial)', 'Plano transversal (u horizontal)', 'Plano frontal', 'Plano oclusal'], a: 0, e: 'El plano sagital pasa en vertical por la cabeza y la divide en derecha e izquierda.' },
+    { img: 'img/plano_transversal.svg', q: '¿Qué plano anatómico marca la línea discontinua?', o: ['Plano transversal (u horizontal)', 'Plano sagital (o medial)', 'Plano frontal', 'Plano de Camper'], a: 0, e: 'El plano transversal pasa en horizontal y divide la cabeza en parte superior e inferior.' },
+    { img: 'img/plano_frontal.svg', q: '¿Qué plano anatómico marca la línea discontinua en esta vista de perfil?', o: ['Plano frontal', 'Plano sagital (o medial)', 'Plano transversal (u horizontal)', 'Plano oclusal'], a: 0, e: 'El plano frontal es vertical y divide el cuerpo en anterior y posterior.' },
+    { img: 'img/maxilar.jpg', credit: CC, q: '¿Qué hueso aparece marcado en rojo?', o: ['Maxilar superior', 'Mandíbula', 'Hueso cigomático (malar)', 'Hueso frontal'], a: 0, e: 'El maxilar es par: forma la bóveda palatina y aloja los dientes superiores en sus alvéolos.' },
+    { img: 'img/cigomatico.jpg', credit: CC, q: '¿Qué hueso aparece marcado en rojo?', o: ['Hueso cigomático (malar)', 'Maxilar superior', 'Hueso esfenoides', 'Hueso temporal'], a: 0, e: 'El malar o cigomático es par, forma el pómulo y se articula con el temporal, el maxilar y el frontal.' },
+    { img: 'img/esfenoides.jpg', credit: CC, q: '¿Qué hueso aparece marcado en rojo?', o: ['Hueso esfenoides', 'Hueso etmoides', 'Hueso cigomático (malar)', 'Hueso occipital'], a: 0, e: 'El esfenoides es impar, está en la base del cráneo y tiene forma de mariposa.' }
+  ],
+  '1.2': [
+    { img: 'img/atm_partes.svg', q: 'En el esquema de la ATM, ¿qué es el número 1?', o: ['Fosa (cavidad) glenoidea del temporal', 'Disco articular', 'Cóndilo mandibular', 'Eminencia o tubérculo articular'], a: 0, e: 'Es la fosa cóncava del hueso temporal, detrás de la eminencia, donde se aloja el cóndilo.' },
+    { img: 'img/atm_partes.svg', q: 'En el esquema de la ATM, ¿qué es el número 2?', o: ['Eminencia o tubérculo articular del temporal', 'Fosa glenoidea', 'Disco articular', 'Conducto auditivo externo'], a: 0, e: 'Es la eminencia convexa situada por delante de la cavidad glenoidea.' },
+    { img: 'img/atm_partes.svg', q: 'En el esquema de la ATM, ¿qué es el número 3?', o: ['Disco articular o menisco', 'Cóndilo mandibular', 'Cápsula articular', 'Fosa glenoidea'], a: 0, e: 'El disco es una almohadilla de fibrocartílago entre el temporal y el cóndilo.' },
+    { img: 'img/atm_partes.svg', q: 'En el esquema de la ATM, ¿qué es el número 4?', o: ['Cóndilo mandibular', 'Apófisis coronoides', 'Disco articular', 'Eminencia articular'], a: 0, e: 'El cóndilo está en la parte superior y posterior de la rama ascendente y se une a ella por el cuello.' }
+  ],
+  '1.3': [
+    { img: 'img/masetero.jpg', credit: CC, q: '¿Qué músculo aparece marcado en rojo?', o: ['Masetero', 'Temporal', 'Buccinador', 'Pterigoideo lateral'], a: 0, e: 'Es el músculo más potente de la masticación: va del arco cigomático al ángulo y la rama de la mandíbula y la eleva.' },
+    { img: 'img/temporal.jpg', credit: CC, q: '¿Qué músculo aparece marcado en rojo?', o: ['Temporal', 'Masetero', 'Occipitofrontal', 'Buccinador'], a: 0, e: 'Ocupa la fosa temporal en forma de abanico, se inserta en la apófisis coronoides, eleva la mandíbula y ayuda a la retrusión.' },
+    { img: 'img/buccinador.jpg', credit: CC, q: '¿Qué músculo aparece marcado en rojo?', o: ['Buccinador', 'Masetero', 'Orbicular de los labios', 'Risorio'], a: 0, e: 'Está a nivel de la mejilla, se inserta en la comisura bucal y ayuda a soplar y a succionar.' }
+  ],
+  '2.2': [
+    { img: 'img/fdi_16.svg', q: 'Según la nomenclatura FDI, ¿qué número tiene el diente marcado?', o: ['16', '26', '46', '14'], a: 0, e: 'Cuadrante 1 (superior derecho del paciente) y sexta posición desde la línea media: primer molar, 16.' },
+    { img: 'img/fdi_21.svg', q: 'Según la nomenclatura FDI, ¿qué número tiene el diente marcado?', o: ['21', '11', '31', '22'], a: 0, e: 'Cuadrante 2 (superior izquierdo del paciente) y primera posición: incisivo central, 21.' },
+    { img: 'img/fdi_37.svg', q: 'Según la nomenclatura FDI, ¿qué número tiene el diente marcado?', o: ['37', '47', '27', '36'], a: 0, e: 'Cuadrante 3 (inferior izquierdo del paciente) y séptima posición: segundo molar, 37.' },
+    { img: 'img/fdi_44.svg', q: 'Según la nomenclatura FDI, ¿qué número tiene el diente marcado?', o: ['44', '34', '14', '43'], a: 0, e: 'Cuadrante 4 (inferior derecho del paciente) y cuarta posición: primer premolar, 44.' },
+    { img: 'img/fdi_55.svg', q: 'Esta es una dentición temporal (20 dientes). ¿Qué número FDI tiene el diente marcado?', o: ['55', '15', '65', '54'], a: 0, e: 'En dentición temporal los cuadrantes son 5, 6, 7 y 8. Superior derecho = 5; quinta posición: segundo molar temporal, 55.' },
+    { img: 'img/fdi_73.svg', q: 'Esta es una dentición temporal (20 dientes). ¿Qué número FDI tiene el diente marcado?', o: ['73', '83', '33', '63'], a: 0, e: 'Inferior izquierdo del paciente en dentición temporal = cuadrante 7; tercera posición: canino temporal, 73.' },
+    { img: 'img/caras_diente.svg', q: '¿Qué cara del diente marcado señala la flecha A (hacia la línea media)?', o: ['Mesial', 'Distal', 'Vestibular', 'Lingual'], a: 0, e: 'La cara mesial es la más próxima a la línea media.' },
+    { img: 'img/caras_diente.svg', q: '¿Qué cara del diente marcado señala la flecha B?', o: ['Distal', 'Mesial', 'Vestibular', 'Oclusal'], a: 0, e: 'La cara distal es la más alejada de la línea media.' },
+    { img: 'img/caras_diente.svg', q: '¿Qué cara del diente marcado señala la flecha C (hacia las mejillas)?', o: ['Vestibular', 'Lingual', 'Mesial', 'Distal'], a: 0, e: 'La cara vestibular es la que se orienta hacia los labios o las mejillas.' },
+    { img: 'img/caras_diente.svg', q: '¿Qué cara del diente marcado señala la flecha D (hacia la lengua)?', o: ['Lingual', 'Vestibular', 'Distal', 'Oclusal'], a: 0, e: 'La cara lingual (o palatina en la arcada superior) da hacia el interior de la boca.' }
+  ],
+  '2.3': [
+    { img: 'img/diente_partes.svg', q: 'En el corte del diente, ¿qué es el número 1?', o: ['Esmalte', 'Dentina', 'Cemento', 'Encía'], a: 0, e: 'El esmalte cubre la corona y es el tejido más duro del organismo.' },
+    { img: 'img/diente_partes.svg', q: 'En el corte del diente, ¿qué es el número 2?', o: ['Dentina', 'Esmalte', 'Pulpa', 'Hueso alveolar'], a: 0, e: 'La dentina forma el cuerpo del diente, rodeada de esmalte en la corona y de cemento en la raíz; la secretan los odontoblastos.' },
+    { img: 'img/diente_partes.svg', q: 'En el corte del diente, ¿qué es el número 3?', o: ['Pulpa', 'Dentina', 'Ligamento periodontal', 'Encía'], a: 0, e: 'La pulpa es el único tejido blando del diente; contiene vasos y nervios.' },
+    { img: 'img/diente_partes.svg', q: 'En el corte del diente, ¿qué es el número 4?', o: ['Cemento radicular', 'Esmalte', 'Hueso alveolar', 'Pulpa'], a: 0, e: 'El cemento es un tejido duro que solo está en la raíz; lo forman los cementoblastos.' },
+    { img: 'img/diente_partes.svg', q: 'En el corte del diente, ¿qué es el número 5?', o: ['Ligamento periodontal', 'Cemento radicular', 'Encía', 'Pulpa'], a: 0, e: 'Son fibras que unen el cemento al alvéolo: anclan el diente, amortiguan fuerzas y perciben presión y dolor.' },
+    { img: 'img/diente_partes.svg', q: 'En el corte del diente, ¿qué es el número 6?', o: ['Hueso alveolar', 'Encía', 'Cemento radicular', 'Dentina'], a: 0, e: 'El hueso alveolar solo existe si hay dientes: los ancla y distribuye las fuerzas masticatorias.' },
+    { img: 'img/diente_partes.svg', q: 'En el corte del diente, ¿qué es el número 7?', o: ['Encía', 'Ligamento periodontal', 'Esmalte', 'Hueso alveolar'], a: 0, e: 'La encía es la mucosa que rodea el cuello del diente y cubre el hueso alveolar; forma parte del periodonto.' }
+  ],
+  '4.1': [
+    { img: 'img/kennedy_1.svg', q: 'Según la clasificación de Kennedy, ¿qué clase es esta arcada?', o: ['Clase I', 'Clase II', 'Clase III', 'Clase IV'], a: 0, e: 'Clase I: brechas posteriores bilaterales, sin diente por detrás (extremo libre en los dos lados).' },
+    { img: 'img/kennedy_2.svg', q: 'Según la clasificación de Kennedy, ¿qué clase es esta arcada?', o: ['Clase II', 'Clase I', 'Clase III', 'Clase IV'], a: 0, e: 'Clase II: brecha posterior unilateral, sin diente por detrás.' },
+    { img: 'img/kennedy_3.svg', q: 'Según la clasificación de Kennedy, ¿qué clase es esta arcada?', o: ['Clase III', 'Clase II', 'Clase I', 'Clase IV'], a: 0, e: 'Clase III: brecha posterior con un diente por detrás (en la parte distal).' },
+    { img: 'img/kennedy_4.svg', q: 'Según la clasificación de Kennedy, ¿qué clase es esta arcada?', o: ['Clase IV', 'Clase III', 'Clase I', 'Clase II'], a: 0, e: 'Clase IV: ausencia anterior que cruza la línea media; no tiene subdivisiones.' }
+  ]
+};
+Object.keys(PHOTO_QS).forEach(id => { const t = TOPICS.find(x => x.id === id); if (t) t.qs = t.qs.concat(PHOTO_QS[id]); });
+
 /* ===== DERIVADOS: banco de preguntas, exámenes mixtos y utilidades ===== */
 const ALL = [];
-TOPICS.forEach(t => t.qs.forEach((x, i) => ALL.push({ id: t.id + '-' + (i + 1), tid: t.id, unit: t.unit, q: x.q, o: x.o, a: x.a, e: x.e })));
+TOPICS.forEach(t => t.qs.forEach((x, i) => ALL.push({ id: t.id + '-' + (i + 1), tid: t.id, unit: t.unit, q: x.q, o: x.o, a: x.a, e: x.e, img: x.img, credit: x.credit })));
 /* Reparte la respuesta correcta por las cuatro posiciones (A, B, C, D) de forma uniforme */
 const seen = {};
 ALL.forEach(x => {
@@ -1101,13 +1165,20 @@ function unitPool(u) {
   for (let i = 0; i < n; i++) ts.forEach(t => { const x = BY_ID[t.id + '-' + (i + 1)]; if (x) out.push(x); });
   return out;
 }
-/* Cada examen toma bloques disjuntos de cada unidad: 12 + 14 + 12 + 12 = 50 preguntas */
+/* Cada examen toma bloques disjuntos de cada unidad (las preguntas con foto se reparten a partes iguales): 12 + 14 + 12 + 12 = 50 preguntas */
 const EXAM_K = { 1: 12, 2: 14, 3: 12, 4: 12 };
 const EXAMS = [0, 1, 2].map(e => {
   let list = [];
-  [1, 2, 3, 4].forEach(u => { list = list.concat(shuffle(unitPool(u), 31 * u + 7).slice(e * EXAM_K[u], (e + 1) * EXAM_K[u])); });
+  Object.keys(EXAM_K).map(Number).forEach(u => {
+    const pool = shuffle(unitPool(u), 31 * u + 7);
+    const pics = pool.filter(x => x.img), rest = pool.filter(x => !x.img);
+    const np = Math.min(Math.floor(pics.length / 3), EXAM_K[u]), nr = EXAM_K[u] - np;
+    list = list.concat(pics.slice(e * np, (e + 1) * np), rest.slice(e * nr, (e + 1) * nr));
+  });
   return shuffle(list, 7919 * (e + 1));
 });
+/* Preguntas con foto de cada unidad */
+const PICS = ALL.filter(x => x.img);
 </script>
 
 <script>
@@ -1127,7 +1198,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const fmt2 = n => n.toFixed(2).replace('.', ',');
 /* Preguntas de hueco: la frase lleva ____ y la respuesta es una de las opciones */
 const hasBlank = x => /_{4,}/.test(x.q);
-const qHTML = x => esc(x.q).replace(/_{4,}/, '<span class="blank" aria-label="hueco"></span>');
+const qImg = x => x.img ? `<span class="qimg"><img src="${x.img}" alt="Imagen para identificar" loading="lazy">${x.credit ? `<small class="qcredit">${esc(x.credit)}</small>` : ''}</span>` : '';
+const qHTML = x => qImg(x) + esc(x.q).replace(/_{4,}/, '<span class="blank" aria-label="hueco"></span>');
 const completed = x => esc(x.q).replace(/_{4,}/, '<b>' + esc(x.o[x.a]) + '</b>');
 const fmtTime = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 const keysOn = obj => Object.keys(obj).filter(k => obj[k] && BY_ID[k]);
@@ -1255,8 +1327,18 @@ function viewTests() {
           <button class="btn" type="button" data-unit="${u}">Empezar</button>
         </div>
       </section>`;
-    }).join('')}`;
+    }).join('')}
+    <section class="unit">
+      <h3 class="unit-title"><span class="unit-n">Fotos</span>¿Qué es esto?</h3>
+      ${PICS.length ? `<div class="test-row full">
+        <div><strong>Test de imágenes</strong> <span class="pic-badge">${PICS.length} fotos</span>
+          <div class="muted small">Todas las preguntas con foto de todas las unidades, mezcladas · ${masteredIn(PICS)} dominadas</div></div>
+        <button class="btn primary" type="button" id="pics">Empezar</button>
+      </div>` : ''}
+    </section>`;
 
+  const pb = document.getElementById('pics');
+  if (pb) pb.onclick = () => startPractice(shuffle(PICS, Date.now() % 100000), 'Test de imágenes · ¿Qué es esto?', () => go('tests'));
   app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => {
     const t = TOPICS.find(x => x.id === b.dataset.start);
     startPractice(ALL.filter(x => x.tid === t.id), `Punto ${t.id} · ${t.title}`, () => go('tests'));
@@ -1362,12 +1444,12 @@ function viewExams() {
   app.innerHTML = `
     <section class="head-row">
       <h2>Exámenes mixtos</h2>
-      <p>Tres exámenes de 50 preguntas tipo test que combinan las cuatro unidades. Tienes 60 minutos. No hay penalización por fallo y la nota se calcula sobre 10. La corrección aparece al entregar.</p>
+      <p>Tres exámenes de 50 preguntas tipo test que combinan las cuatro unidades. Tienes 60 minutos. No hay penalización por fallo y la nota se calcula sobre 10. Incluyen preguntas con foto. La corrección aparece al entregar.</p>
     </section>
     <div class="exam-grid">
       ${EXAMS.map((list, e) => {
         const r = S.exams[e];
-        const mix = [1, 2, 3, 4].map(u => `U${u}: ${list.filter(x => x.unit === u).length}`).join(' · ');
+        const mix = [1, 2, 3, 4].map(u => `U${u}: ${list.filter(x => x.unit === u).length}`).join(' · ') + ` · ${list.filter(x => x.img).length} con foto`;
         return `
         <article class="exam-card">
           <p class="eyebrow">Examen ${e + 1}</p>
