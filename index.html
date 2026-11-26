@@ -1,0 +1,1579 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Temario, tests y exámenes del módulo de prótesis dental.">
+<title>Diseño de Prótesis Dental</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<style>
+/* Diseño: superficies blancas sobre un fondo verde-grisáceo, acento teal de consulta clínica.
+   Layout: una columna de 980px, barra de pestañas sticky, tarjetas por punto del temario. */
+:root {
+  --bg: #f3f6f5;
+  --surface: #ffffff;
+  --surface-2: #e9f0ee;
+  --ink: #11201c;
+  --muted: #556863;
+  --line: #d3dfdb;
+  --accent: #0c6a63;
+  --accent-ink: #ffffff;
+  --accent-soft: #d5ede9;
+  --ok: #17663a;
+  --ok-soft: #dcf2e2;
+  --bad: #a51d1d;
+  --bad-soft: #fbe1de;
+  --pop: #e63f7f;
+  --pop-soft: #ffe4ef;
+  --pop-ink: #b8265c;
+  --shadow: 0 1px 2px rgba(17, 32, 28, .06), 0 10px 28px rgba(17, 32, 28, .07);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1413;
+    --surface: #132120;
+    --surface-2: #1a2d2b;
+    --ink: #e3eeea;
+    --muted: #9ab0aa;
+    --line: #243937;
+    --accent: #5ccfc0;
+    --accent-ink: #0a1513;
+    --accent-soft: #163c37;
+    --ok: #6fd694;
+    --ok-soft: #153325;
+    --bad: #ff8d84;
+    --bad-soft: #3b1b19;
+    --pop: #ff7fb0;
+    --pop-soft: #3b1f2e;
+    --pop-ink: #ffa6c9;
+    --shadow: none;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1413;
+  --surface: #132120;
+  --surface-2: #1a2d2b;
+  --ink: #e3eeea;
+  --muted: #9ab0aa;
+  --line: #243937;
+  --accent: #5ccfc0;
+  --accent-ink: #0a1513;
+  --accent-soft: #163c37;
+  --ok: #6fd694;
+  --ok-soft: #153325;
+  --bad: #ff8d84;
+  --bad-soft: #3b1b19;
+  --pop: #ff7fb0;
+  --pop-soft: #3b1f2e;
+  --pop-ink: #ffa6c9;
+  --shadow: none;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { line-height: 1.2; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(27px, 4vw, 40px); font-weight: 800; letter-spacing: -.025em; }
+h2 { font-size: 23px; font-weight: 750; letter-spacing: -.01em; }
+h3 { font-size: 16px; font-weight: 700; }
+p { margin: 0; }
+button { font: inherit; color: inherit; }
+button:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Cabecera */
+.hero { background: linear-gradient(100deg, var(--surface) 55%, var(--pop-soft)); border-bottom: 1px solid var(--line); }
+.hero-in {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-block: 36px 28px;
+}
+.lede { margin-top: 10px; color: var(--muted); max-width: 58ch; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+.stat {
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-width: 128px;
+}
+.stat b {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.stat span { color: var(--muted); font-size: 12px; }
+
+/* Pestañas */
+.tabs {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.tabs-in {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding-block: 10px;
+  scrollbar-width: none;
+}
+.tabs-in::-webkit-scrollbar { display: none; }
+.tabs a {
+  flex: none;
+  text-decoration: none;
+  color: var(--muted);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.tabs a:hover { color: var(--ink); }
+.tabs a.on { background: var(--accent); color: var(--accent-ink); }
+.badge {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 6px;
+  margin-left: 4px;
+  border-radius: 999px;
+  background: var(--pop-soft);
+  color: var(--pop-ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+.tabs a.on .badge { background: var(--accent-ink); color: var(--accent); }
+
+main { padding-block: 26px 48px; min-height: 60vh; }
+.head-row { margin-bottom: 18px; }
+.head-row p { margin-top: 6px; color: var(--muted); max-width: 66ch; }
+
+/* Botones y chips */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.ghost { background: transparent; }
+.btn:disabled { opacity: .5; cursor: default; }
+.link {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; align-items: center; }
+.actions.start { margin: 0 0 16px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+.chip.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.pill {
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface-2);
+  color: var(--muted);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Barras de progreso */
+.bar { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width .3s ease; }
+.bar.thin { height: 6px; }
+.progress-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+}
+.progress-card p { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+/* Temario */
+.unit { margin-top: 28px; }
+.unit-title { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; font-size: 18px; }
+.unit-n {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+.topic {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.topic summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 15px 44px 15px 18px;
+  position: relative;
+}
+.topic summary::-webkit-details-marker { display: none; }
+.topic summary::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform .2s ease;
+}
+.topic[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.tnum { font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; min-width: 32px; }
+.ttitle { font-weight: 650; flex: 1 1 260px; min-width: 0; }
+.tmeta { color: var(--muted); font-size: 13px; }
+.topic-body { padding: 2px 18px 18px; border-top: 1px solid var(--line); }
+.notes { margin: 12px 0 0; padding-left: 18px; }
+.notes li { margin: 7px 0; }
+.topic-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+.check { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+/* Tests por tema */
+.test-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+}
+.test-row > div { min-width: 0; flex: 1 1 240px; }
+.test-row.full { border-style: dashed; background: var(--surface-2); }
+
+/* Runner de preguntas */
+.runner { max-width: 760px; margin: 0 auto; }
+.runner-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.qtext { font-size: clamp(19px, 2.6vw, 24px); font-weight: 700; line-height: 1.32; margin: 12px 0 18px; }
+.opts { display: grid; gap: 10px; }
+.opt {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:disabled { cursor: default; }
+.letter {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--muted);
+}
+.opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+.opt.ok { border-color: var(--ok); background: var(--ok-soft); }
+.opt.ok .letter { background: var(--ok); color: #fff; }
+.opt.bad { border-color: var(--bad); background: var(--bad-soft); }
+.opt.bad .letter { background: var(--bad); color: #fff; }
+.fb {
+  margin-top: 16px;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 14.5px;
+  background: var(--surface-2);
+}
+.fb.ok { background: var(--ok-soft); }
+.fb.bad { background: var(--bad-soft); }
+.fb.ok strong { color: var(--ok); }
+.fb.bad strong { color: var(--bad); }
+
+.result { text-align: center; padding: 22px 0 12px; }
+.big {
+  font-size: clamp(44px, 8vw, 64px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.03em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.big span { font-size: .42em; color: var(--muted); letter-spacing: 0; }
+.result p.muted { margin-top: 8px; }
+.ok-note { color: var(--ok); font-weight: 600; margin-top: 16px; }
+
+.rev {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-top: 10px;
+}
+.rev .meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+.rev .rq { font-weight: 650; margin-top: 4px; }
+.rev .ra { color: var(--ok); font-weight: 650; margin-top: 6px; font-size: 14px; }
+.rev .ry { color: var(--bad); font-size: 14px; margin-top: 2px; }
+.rev .re { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.diag {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px 48px;
+  gap: 12px;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.diag b { text-align: right; font-variant-numeric: tabular-nums; }
+.empty {
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+}
+
+/* Exámenes */
+.exam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.exam-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow);
+}
+.exam-card h3 { font-size: 20px; margin-top: 2px; }
+.exam-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.score { font-size: 22px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.exam-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+.clock { font-size: 28px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.clock.warn { color: var(--bad); }
+.exam-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.exam-q { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.exam-q .meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+.exam-q h3 { margin: 4px 0 12px; font-size: 16px; line-height: 1.4; }
+
+/* Repaso express: tarjetas */
+.flash-wrap { max-width: 640px; margin: 0 auto; text-align: center; }
+.flash {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  perspective: 1200px;
+}
+.flash-in {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform .55s cubic-bezier(.2, .7, .2, 1);
+}
+.flash.flipped .flash-in { transform: rotateY(180deg); }
+.face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.face.back { transform: rotateY(180deg); background: var(--pop-soft); border-color: transparent; }
+.tag { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.ftext { font-size: clamp(18px, 2.6vw, 22px); font-weight: 700; line-height: 1.35; }
+.fexp { font-size: 14.5px; color: var(--muted); }
+.hint { font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .flash-in, .bar span, .topic summary::after { transition: none; }
+}
+
+.foot {
+  color: var(--muted);
+  font-size: 13px;
+  padding-block: 18px 36px;
+  border-top: 1px solid var(--line);
+}
+/* Corazones junto al título, huecos de frase y detalles en color de apoyo */
+.title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; }
+.love { font-weight: 700; font-size: clamp(15px, 2vw, 18px); color: var(--pop-ink); }
+.heart { display: inline-block; color: var(--pop); animation: beat 1.4s ease-in-out infinite; }
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.18); }
+}
+.blank { display: inline-block; min-width: 7em; border-bottom: 3px solid var(--pop); vertical-align: baseline; }
+.complete { display: block; margin-top: 8px; color: var(--ink); }
+.complete b { color: var(--ok); }
+.stat:nth-child(2) b { color: var(--pop); }
+@media (prefers-reduced-motion: reduce) { .heart { animation: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow">1.er trimestre · Módulo de prótesis</p>
+      <div class="title-row">
+        <h1>Diseño de prótesis dental</h1>
+        <p class="love"><span class="heart" aria-hidden="true">♥</span> tú puedes, mi vida · eres la mejor · te amo mucho <span class="heart" aria-hidden="true">♥</span></p>
+      </div>
+      <p class="lede">Temario por puntos, tests con corrección inmediata y tres exámenes mixtos de 50 preguntas tipo test.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="st-m">0</b><span>de <span id="tot-q">0</span> dominadas</span></div>
+      <div class="stat"><b id="st-s">0</b><span>de <span id="tot-t">0</span> puntos repasados</span></div>
+      <button class="btn ghost" id="theme" type="button">Modo oscuro</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Secciones">
+  <div class="wrap tabs-in">
+    <a href="#temario" data-view="temario">Temario</a>
+    <a href="#tests" data-view="tests">Tests por tema</a>
+    <a href="#examenes" data-view="examenes">Exámenes mixtos <span class="badge">3</span></a>
+    <a href="#repaso" data-view="repaso">Repaso express</a>
+    <a href="#fallos" data-view="fallos">Mis fallos <span class="badge" id="badge-fails">0</span></a>
+  </div>
+</nav>
+
+<main class="wrap" id="app"></main>
+
+<footer class="wrap foot">
+  Resumen de estudio elaborado a partir del temario del módulo «Diseño de prótesis dental». Las explicaciones resumen el contenido: contrasta siempre con los apuntes de clase.
+</footer>
+
+<script>
+/* ===== CONTENIDO: temario, preguntas y reglas de los exámenes ===== */
+const UNITS = {
+  1: 'Osteología y miología',
+  2: 'Cavidad oral',
+  3: 'Funcionalidad del aparato estomatognático',
+  4: 'Paciente en prostodoncia'
+};
+
+const TOPICS = [
+  {
+    id: '1.1', unit: 1, title: 'Planos anatómicos y anatomía maxilofacial', pages: 'págs. 3–13',
+    notes: [
+      'Planos imaginarios para describir el cuerpo: sagital (o medial), horizontal (o transversal) y frontal.',
+      'Términos de orientación: frontal = delante; dorsal = detrás; craneal = superior; caudal = inferior.',
+      'Macizo craneofacial: 29 huesos si se cuenta el hioides. Sus piezas se unen por suturas (sinartrosis, sin movimiento).',
+      'Neurocráneo: 8 huesos que alojan y protegen el encéfalo. Impares: frontal, etmoides, esfenoides y occipital. Pares: parietales y temporales.',
+      'Esplacnocráneo: 14 huesos (6 pares y 2 impares: mandíbula y vómer). Da soporte a órganos de los sentidos, músculos de la mímica y de la masticación.',
+      'Esfenoides: por su agujero oval sale el nervio maxilar inferior (V par craneal).',
+      'Maxilar: aloja los dientes superiores en los alvéolos, forma el paladar y contiene el seno maxilar.'
+    ],
+    qs: [
+      { q: 'Según el temario, ¿cuántos huesos forman el macizo craneofacial si se cuenta el hioides?', o: ['8', '29', '14', '22'], a: 1, e: 'El macizo craneofacial tiene 29 huesos si se cuenta el hioides, según el material del módulo.' },
+      { q: '¿Qué huesos del neurocráneo son pares?', o: ['Frontal y occipital', 'Parietales y temporales', 'Etmoides y esfenoides', 'Maxilares y malares'], a: 1, e: 'El neurocráneo tiene 8 huesos: pares, los parietales y los temporales; impares, el frontal, el etmoides, el esfenoides y el occipital.' },
+      { q: '¿Cuántos huesos tiene el esplacnocráneo y cuáles son sus dos impares?', o: ['6 huesos; ninguno impar', '8 huesos; frontal y occipital', '14 huesos; mandíbula y vómer', '14 huesos; hioides y etmoides'], a: 2, e: 'Son 14 huesos: 6 pares (maxilar, palatinos, lagrimales, malares, nasales y cornetes inferiores) y 2 impares (mandíbula y vómer).' },
+      { q: '¿Qué plano anatómico divide el cuerpo en mitades derecha e izquierda?', o: ['Plano frontal', 'Plano transversal u horizontal', 'Plano sagital o medial', 'Plano oclusal'], a: 2, e: 'El sagital o medial pasa en vertical por la cabeza y separa derecha e izquierda. El frontal separa anterior y posterior; el transversal, superior e inferior.' },
+      { q: '¿Qué hueso es el único móvil del macizo craneofacial?', o: ['Vómer', 'Hioides', 'Mandíbula', 'Temporal'], a: 2, e: 'La mandíbula es el único hueso móvil. Se articula con el temporal formando la ATM.' },
+      { q: 'Las suturas del cráneo son articulaciones…', o: ['Sinoviales de gran movimiento', 'Fibrosas e inmóviles (sinartrosis)', 'Cartilaginosas de poco movimiento', 'Diartrosis bicondíleas'], a: 1, e: 'Las suturas son uniones fibrosas e inmóviles. Las diartrosis son las articulaciones con movimiento, como la ATM.' },
+      { q: '¿Qué hueso impar aloja la silla turca y deja pasar el nervio maxilar inferior por su agujero oval?', o: ['Etmoides', 'Occipital', 'Esfenoides', 'Vómer'], a: 2, e: 'El esfenoides tiene forma de mariposa. Por su agujero oval sale el nervio maxilar inferior (V par craneal).' },
+      { q: '¿Qué función tiene el hueso hioides?', o: ['Dar soporte a los dientes superiores', 'Mantener el suelo de la boca y ayudar a deglutir y respirar', 'Alojar el encéfalo', 'Formar la úvula'], a: 1, e: 'Es impar, tiene forma de U, no se articula con ningún otro hueso y se sostiene por la musculatura que se inserta en él.' }
+    ]
+  },
+  {
+    id: '1.2', unit: 1, title: 'Articulación temporomandibular (ATM)', pages: 'págs. 9–10 y 14–15',
+    notes: [
+      'Dos ATM sinoviales, bilaterales y simétricas, que funcionan a la vez: diartrosis bicondílea.',
+      'Estructuras: cóndilo mandibular, fosa glenoidea y eminencia (tubérculo) temporal, disco articular, cápsula y ligamentos.',
+      'El disco es una lente bicóncava que divide la ATM en compartimento supradiscal (traslación) e infradiscal (rotación).',
+      'La zona bilaminar o tejido retrodiscal es muy vascularizada y sensible; está inervada por el nervio auriculotemporal.',
+      'La membrana sinovial produce el líquido sinovial, que reduce la fricción entre las superficies articulares.',
+      'Rotación (movimiento de bisagra): unos 25 mm de apertura; el cóndilo no sale de la cavidad glenoidea.',
+      'Traslación: el cóndilo sale de la cavidad y la apertura máxima llega a 40–50 mm.',
+      'Apertura oral real = apertura + sobremordida. Lateralidad mínima de 8 mm y protrusión de hasta 1,5 mm.'
+    ],
+    qs: [
+      { q: '¿Cuántas ATM tiene una persona y cómo funcionan?', o: ['Una, central y asimétrica', 'Dos, bilaterales y simétricas, que funcionan simultáneamente', 'Dos, que se alternan en cada movimiento', 'Cuatro, dos por cada lado'], a: 1, e: 'Son dos ATM sinoviales, bilaterales y simétricas, que trabajan a la vez.' },
+      { q: '¿Qué tipo de articulación es la ATM?', o: ['Sinartrosis fibrosa', 'Anfiartrosis cartilaginosa', 'Diartrosis bicondílea sinovial', 'Sincondrosis inmóvil'], a: 2, e: 'Es una diartrosis bicondílea: una articulación sinovial con movimiento.' },
+      { q: '¿Qué función principal tiene el disco articular?', o: ['Producir la sinovia', 'Amortiguar presiones y dividir la ATM en dos compartimentos', 'Unir el cóndilo a la apófisis coronoides', 'Insertar el músculo masetero'], a: 1, e: 'Es una almohadilla fibrocartilaginosa que amortigua presiones y separa los compartimentos supradiscal e infradiscal.' },
+      { q: '¿En qué compartimento de la ATM se produce el movimiento de rotación?', o: ['Supradiscal', 'Infradiscal', 'Retrodiscal', 'Capsular'], a: 1, e: 'La rotación ocurre en el compartimento infradiscal; la traslación, en el supradiscal.' },
+      { q: 'En el movimiento de rotación (bisagra), la apertura aproximada es de…', o: ['5 mm', '25 mm', '40–50 mm', '8 mm'], a: 1, e: 'Unos 25 mm. El cóndilo no sale de la cavidad glenoidea.' },
+      { q: '¿Qué apertura máxima se alcanza con el movimiento de traslación?', o: ['10–15 mm', '25 mm', '40–50 mm', '60–70 mm'], a: 2, e: 'Con la traslación el cóndilo sale de la cavidad y la apertura llega a 40–50 mm.' },
+      { q: '¿Qué zona de la ATM tiene elevada sensibilidad y capacidad inflamatoria?', o: ['Cápsula articular', 'Zona bilaminar o tejido retrodiscal', 'Ligamento lateral', 'Membrana sinovial'], a: 1, e: 'Es muy vascularizada e inervada por ramas del nervio auriculotemporal (V par).' },
+      { q: '¿Cómo se calcula la apertura oral real del paciente?', o: ['Restar la sobremordida a la apertura', 'Sumar la apertura oral y la sobremordida', 'Sumar la lateralidad y la retrusión', 'Medir solo la protrusión'], a: 1, e: 'Apertura oral real = apertura oral + sobremordida.' }
+    ]
+  },
+  {
+    id: '1.3', unit: 1, title: 'Miología craneofacial', pages: 'págs. 11–20',
+    notes: [
+      'Dinámica mandibular: masetero (el más potente, eleva la mandíbula), temporal (eleva y ayuda a la retrusión), pterigoideo interno (eleva, lateraliza y protruye) y pterigoideo externo (protruye y lateraliza).',
+      'Pterigoideo externo: el fascículo superior se inserta en el disco y la cápsula de la ATM; el inferior, en el cuello del cóndilo.',
+      'Contracción unilateral del pterigoideo externo: protrusión y lateralidad hacia el lado contrario. Bilateral: protrusión con descenso.',
+      'Suprahioideos (digástrico, milohioideo, geniohioideo, estilohioideo): elevan o desplazan el hioides y el suelo de la boca.',
+      'Infrahioideos (omohioideo, esternohioideo, esternotiroideo, tirohioideo): descienden o fijan el hioides.',
+      'Mímica: orbicular de los labios (cierra, silba, sopla y succiona), cigomático mayor (eleva la comisura), buccinador (soplar y succionar), risorio (sonrisa), triangular (tristeza) y canino (surco nasolabial).',
+      'Lengua: extrínsecos (geniogloso, hiogloso, estilogloso, palatogloso) e intrínsecos (longitudinal superior e inferior, vertical y transverso).'
+    ],
+    qs: [
+      { q: '¿Qué músculo masticatorio es el más potente y se origina en el arco cigomático?', o: ['Temporal', 'Masetero', 'Pterigoideo interno', 'Digástrico'], a: 1, e: 'El masetero tiene su origen en el arco cigomático y su función principal es elevar la mandíbula.' },
+      { q: '¿Qué músculo ocupa toda la fosa temporal en forma de abanico y se inserta en la apófisis coronoides?', o: ['Masetero', 'Pterigoideo externo', 'Temporal', 'Buccinador'], a: 2, e: 'El temporal eleva la mandíbula y también ayuda a la retrusión.' },
+      { q: 'La contracción del pterigoideo externo derecho produce…', o: ['Desplazamiento mandibular hacia la derecha', 'Protrusión y lateralidad hacia el lado contrario (izquierda)', 'Retrusión bilateral', 'Elevación exclusiva del maxilar'], a: 1, e: 'La mandíbula se desplaza hacia delante, hacia abajo y hacia el lado contrario al músculo que actúa.' },
+      { q: 'Si se contraen a la vez los dos fascículos inferiores del pterigoideo externo, el movimiento es…', o: ['Lateralidad', 'Protrusión con depresión (descenso)', 'Retrusión', 'Elevación'], a: 1, e: 'Ambos lados actúan a la vez: protrusión y ligero descenso de la mandíbula.' },
+      { q: 'El músculo digástrico es…', o: ['Infrahioideo', 'Suprahioideo, con dos vientres unidos por un tendón intermedio', 'Un músculo de la mímica', 'Un músculo intrínseco de la lengua'], a: 1, e: 'Es suprahioideo. Contribuye a la apertura bucal y, con la boca cerrada, al ascenso del hioides en la deglución.' },
+      { q: '¿Qué función tienen los músculos infrahioideos?', o: ['Elevar el hioides y el suelo de la boca', 'Descender o fijar el hioides (por ejemplo, el omohioideo)', 'Cerrar los labios', 'Retraer la lengua'], a: 1, e: 'Se sitúan debajo del hioides: omohioideo, esternohioideo, esternotiroideo y tirohioideo.' },
+      { q: '¿Qué músculo de la mímica interviene en la sonrisa?', o: ['Orbicular de los labios', 'Risorio de Santorini', 'Buccinador', 'Milohioideo'], a: 1, e: 'El risorio nace en la aponeurosis que cubre el masetero y se inserta en la comisura bucal.' },
+      { q: '¿Cuáles son los músculos intrínsecos de la lengua?', o: ['Geniogloso e hiogloso', 'Estilogloso y palatogloso', 'Longitudinal superior, longitudinal inferior, vertical y transverso', 'Digástrico y milohioideo'], a: 2, e: 'Los intrínsecos se insertan dentro de la lengua; los extrínsecos se insertan en órganos externos a ella.' }
+    ]
+  },
+  {
+    id: '2.1', unit: 2, title: 'Partes de la cavidad oral', pages: 'págs. 21–23',
+    notes: [
+      'Cavidad oral: desde la cara interna de los labios hasta el istmo de las fauces. Funciones: masticación, deglución, fonación y respiración.',
+      'Labios: bermellón, arco de Cupido, comisuras y surco del filtrum. Su color y grosor varían según la raza.',
+      'Mejillas: paredes laterales cubiertas por mucosa yugal (epitelio escamoso estratificado). El conducto de Stenon, de la glándula parótida, desemboca frente al primer y segundo molar superior.',
+      'Línea alba: variante normal, blanquecina y ligeramente elevada en la mucosa yugal, a la altura del plano oclusal.',
+      'Paladar duro: techo de la boca. Los dos tercios anteriores son la apófisis palatina del maxilar y el tercio posterior, el hueso palatino. Incluye papila incisiva, rugosidades, fóveas palatinas y línea de vibración.',
+      'Paladar blando (velo): sin soporte óseo y móvil. Termina en la úvula y forma el istmo de las fauces, entre los arcos palatogloso y palatofaríngeo.',
+      'Lengua: órgano del gusto con 4 tipos de papilas (filiformes, fungiformes, foliadas y caliciformes). Frenillo lingual y carúnculas submandibulares con el conducto de Wharton.',
+      'Vestíbulo: espacio entre labios o mejillas y dientes, con frenillos labiales centrales y laterales.'
+    ],
+    qs: [
+      { q: '¿Cuáles son las funciones de la cavidad oral según el temario?', o: ['Digestión gástrica, excreción, olfato y visión', 'Masticación, deglución, fonación y respiración', 'Solo masticación y deglución', 'Absorción de nutrientes y termorregulación'], a: 1, e: 'Son las funciones del aparato estomatognático que se desarrollan en la cavidad oral.' },
+      { q: '¿Dónde termina la cavidad oral hacia atrás?', o: ['En la úvula', 'En el istmo de las fauces', 'En la epiglotis', 'En las amígdalas palatinas'], a: 1, e: 'La cavidad oral abarca desde la parte interna de los labios hasta el istmo de las fauces.' },
+      { q: '¿Qué es la papila incisiva?', o: ['Tejido blando que cubre el agujero incisivo, detrás de los incisivos centrales en la línea media', 'Una glándula sublingual', 'La parte posterior del paladar blando', 'Un pliegue del vestíbulo'], a: 0, e: 'Es una referencia fiable para la línea media de la dentadura superior anterior.' },
+      { q: '¿Qué parte del paladar no tiene soporte óseo?', o: ['Paladar duro', 'Paladar blando o velo', 'Apófisis palatina del maxilar', 'Rafe palatino'], a: 1, e: 'El velo es fibromuscular y móvil; interviene en la deglución y la fonación.' },
+      { q: '¿Qué estructuras delimitan el istmo de las fauces?', o: ['Los arcos palatogloso y palatofaríngeo', 'Las carúnculas y los frenillos', 'Los cornetes y los meatos', 'Las fóveas y las rugosidades palatinas'], a: 0, e: 'El istmo queda entre el pilar anterior (palatogloso) y el posterior (palatofaríngeo) del velo.' },
+      { q: '¿Cuántos tipos de papilas tiene la lengua y para qué sirve el órgano?', o: ['Dos tipos; para el olfato', 'Cuatro tipos (filiformes, fungiformes, foliadas y caliciformes); para el gusto', 'Cinco tipos; para la masticación', 'Tres tipos; para la fonación'], a: 1, e: 'El temario describe cuatro tipos de papilas; las papilas gustativas están en la cara dorsal de la lengua.' },
+      { q: '¿Dónde desemboca el conducto de Stenon, procedente de la glándula parótida?', o: ['En la mejilla, a la altura del primer y segundo molar superior', 'En el suelo de la boca', 'Detrás de los incisivos centrales', 'En el paladar blando'], a: 0, e: 'Su salida está en la mejilla, a la altura del primer y segundo molar superior.' },
+      { q: '¿Dónde se localiza el conducto de Wharton?', o: ['En las carúnculas submandibulares', 'En la línea alba', 'En el vestíbulo', 'En la zona bilaminar'], a: 0, e: 'Las carúnculas submandibulares, bajo la lengua, son la salida del conducto de Wharton.' }
+    ]
+  },
+  {
+    id: '2.2', unit: 2, title: 'Dentición y nomenclatura', pages: 'págs. 24–31',
+    notes: [
+      'El ser humano es difiodonto: dentición temporal (20 dientes) y dentición definitiva (32 dientes).',
+      'Erupción: los incisivos inferiores temporales salen a los 6–7 meses y los segundos molares temporales, a los 24 meses.',
+      'Dentición mixta: a partir de los 6 años, con los primeros molares definitivos. Caninos y segundos molares terminan hacia los 12 años; los terceros molares (cordales) erupcionan desde los 18.',
+      'Cinco caras: vestibular, lingual o palatina, mesial, distal y oclusal o incisal. La mesial es la más cercana a la línea media.',
+      'Sistema FDI: dos dígitos (cuadrante y posición). Permanentes, cuadrantes 1–4 y posiciones 1–8; temporales, cuadrantes 5–8 y posiciones 1–5.',
+      'Sistema ADA: números del 1 al 32 para permanentes y letras de la A a la T para temporales. Sistema Palmer: símbolo de cuadrante y número o letra.',
+      'Partes del diente: corona, cuello anatómico (línea amelocementaria), raíz y ápice, con el foramen apical.',
+      'Elementos de la corona: lóbulos, mamelones, cúspides, tubérculos, surcos, fosas, crestas y fisuras.'
+    ],
+    qs: [
+      { q: '¿Cuántos dientes tienen la dentición temporal y la definitiva?', o: ['20 y 32', '32 y 28', '20 y 28', '24 y 32'], a: 0, e: 'Temporal: 20 dientes (incisivos, caninos y molares). Definitiva: 32 (incisivos, caninos, premolares y molares).' },
+      { q: 'Un paciente con dentición mixta…', o: ['Ha perdido todos los dientes', 'Tiene dientes temporales y definitivos a la vez', 'Tiene solo dientes definitivos', 'Tiene 32 dientes temporales'], a: 1, e: 'Es el periodo en el que conviven ambas denticiones; empieza hacia los 6 años.' },
+      { q: 'En el sistema FDI, ¿qué indica el segundo dígito?', o: ['El cuadrante', 'La posición del diente en el cuadrante (1 = incisivo central)', 'Si el diente es temporal', 'La cara del diente'], a: 1, e: 'El primer dígito es el cuadrante y el segundo, la posición dentro de él.' },
+      { q: 'En FDI, ¿cómo se numera el primer molar temporal superior derecho?', o: ['14', '54', '64', '24'], a: 1, e: 'Cuadrante 5 (temporal superior derecho) y posición 4 (primer molar temporal).' },
+      { q: 'En el sistema ADA, ¿cómo se nombran los dientes temporales?', o: ['Con letras mayúsculas de la A a la T', 'Con números del 1 al 32', 'Con símbolos de ángulo', 'Con números del 1 al 8'], a: 0, e: 'Las letras van de la A (segundo molar superior derecho) a la T (segundo molar inferior derecho).' },
+      { q: '¿Cuál de las cinco caras dentarias es la más cercana a la línea media?', o: ['Distal', 'Mesial', 'Vestibular', 'Oclusal'], a: 1, e: 'La mesial es la cara interproximal más próxima a la línea media; la distal es la más alejada.' },
+      { q: '¿Qué es el cuello anatómico?', o: ['La línea de separación entre el esmalte y el cemento', 'La punta de la raíz', 'La parte visible de la corona', 'El límite de la pulpa'], a: 0, e: 'Se llama también línea amelocementaria.' },
+      { q: '¿A partir de qué edad erupcionan los terceros molares (cordales)?', o: ['6 años', '12 años', '18 años', '24 meses'], a: 2, e: 'Los cordales erupcionan a partir de los 18 años.' }
+    ]
+  },
+  {
+    id: '2.3', unit: 2, title: 'Tejidos dentarios y periodonto', pages: 'págs. 24–26',
+    notes: [
+      'Tejidos dentarios: esmalte, dentina, pulpa y cemento.',
+      'Esmalte: el tejido más duro del organismo, solo en la corona. Lo forman los ameloblastos en prismas.',
+      'Dentina: el tejido más voluminoso (corona y raíz). La secretan los odontoblastos a través de los túbulos. Tipos: primaria, secundaria (defensa), terciaria (reparación) y esclerótica.',
+      'Pulpa: el único tejido blando; contiene vasos y nervios. Ocupa la cámara pulpar y el conducto radicular.',
+      'Cemento radicular: solo en la raíz; lo forman los cementoblastos. Tipos: celular, acelular e intermedio.',
+      'Periodonto de protección: la encía. Periodonto de anclaje: ligamento periodontal, cemento y hueso alveolar.',
+      'Encía sana, de color rosa: libre, adherida e interdental.',
+      'Hueso alveolar: capa cortical (exterior, más dura) y esponjosa (interior). Solo existe si hay dientes.'
+    ],
+    qs: [
+      { q: '¿Cuál es el tejido dentario más duro del organismo, presente solo en la corona?', o: ['Dentina', 'Cemento', 'Esmalte', 'Pulpa'], a: 2, e: 'El esmalte es el tejido más externo de la corona y el más duro del cuerpo humano.' },
+      { q: '¿Qué tejido dentario es el único blando?', o: ['Dentina', 'Pulpa', 'Cemento', 'Esmalte'], a: 1, e: 'La pulpa contiene vasos sanguíneos y terminaciones nerviosas; es la parte viva del diente.' },
+      { q: '¿Qué afirmación sobre el cemento radicular es correcta?', o: ['Está en la corona y lo forman los ameloblastos', 'Solo está en la raíz y lo forman los cementoblastos', 'Es el tejido más voluminoso', 'Es un tejido blando'], a: 1, e: 'Es un tejido duro que solo está en la raíz y se forma a lo largo de la vida.' },
+      { q: '¿Qué tipo de dentina se forma como medida de defensa?', o: ['Primaria', 'Secundaria', 'Esclerótica', 'Terciaria'], a: 1, e: 'La secundaria es defensiva; la terciaria se forma como reparación ante irritaciones intensas.' },
+      { q: '¿Qué componentes forman el periodonto de protección y el de anclaje?', o: ['Protección: encía. Anclaje: ligamento periodontal, cemento y hueso alveolar', 'Protección: pulpa. Anclaje: esmalte', 'Protección: hueso alveolar. Anclaje: encía', 'Protección: cemento. Anclaje: dentina'], a: 0, e: 'El periodonto rodea el diente, lo protege y lo ancla al alveolo.' },
+      { q: '¿Cuáles son los tres tipos de encía?', o: ['Libre, adherida e interdental', 'Superior, inferior y lateral', 'Cortical, esponjosa y basal', 'Vestibular, lingual y palatina'], a: 0, e: 'La libre no está adherida al diente; la adherida sí; la interdental ocupa el espacio entre dientes.' },
+      { q: 'La capa cortical y la esponjosa son las dos partes de…', o: ['El ligamento periodontal', 'El hueso alveolar', 'La pulpa', 'El disco articular'], a: 1, e: 'La cortical es la capa externa, más dura, y la esponjosa, la interna.' },
+      { q: 'Comparado con un diente permanente, un diente temporal tiene…', o: ['Coronas más grandes y esmalte más grueso', 'Coronas más pequeñas, esmalte más fino (≈1 mm) y cámaras pulpares proporcionalmente mayores', 'Raíces más cortas y anchas', 'Contactos puntuales entre dientes'], a: 1, e: 'Los temporales tienen contactos en zonas amplias, raíces más largas y estrechas, y el esmalte más fino.' }
+    ]
+  },
+  {
+    id: '2.4', unit: 2, title: 'Morfología, arcos y estética facial', pages: 'págs. 27–32',
+    notes: [
+      'Lóbulos: divisiones de la corona separadas por surcos de desarrollo. Los dientes se forman a partir de cuatro lóbulos y los primeros molares, de cinco.',
+      'Mamelones: proyecciones de esmalte en los bordes incisales de los dientes anteriores jóvenes; desaparecen con la masticación.',
+      'Cúspides, tubérculos, surcos y fosas (triangulares, central y linguales).',
+      'Crestas: marginal, cuspídea, triangular, transversal y oblicua (esta última, solo en el primer molar superior).',
+      'Arcos dentales: oval (sobre todo en el superior), parabólica (frecuente en el inferior), elíptica y en U.',
+      'Tipos de rostro: mesofacial (proporciones uniformes), braquifacial (altura escasa, anchura grande, musculatura potente) y dolicofacial (altura mayor, anchura menor, musculatura débil y perfil convexo).',
+      'Exposición incisiva: en reposo deben verse de 1 a 2 mm de los incisivos superiores.',
+      'Sonrisa plena estética: se ven las coronas de los incisivos centrales y hasta 1 mm de encía.'
+    ],
+    qs: [
+      { q: '¿A partir de cuántos lóbulos se desarrollan los primeros molares?', o: ['Tres', 'Cuatro', 'Cinco', 'Dos'], a: 2, e: 'Los primeros molares se desarrollan a partir de cinco lóbulos; los demás dientes, de cuatro.' },
+      { q: '¿Qué son los mamelones?', o: ['Proyecciones de esmalte en los bordes incisales de dientes anteriores jóvenes', 'Crestas del paladar', 'Fosas de la cara lingual', 'Estructuras presentes en adultos mayores'], a: 0, e: 'Se desgastan con la masticación, por eso no están presentes en un adulto.' },
+      { q: '¿Dónde se encuentran las fosas triangulares?', o: ['En la cara lingual de los incisivos', 'Junto a las crestas marginales de las superficies oclusales de los dientes posteriores (una mesial y otra distal)', 'En el cuello del diente', 'En la raíz'], a: 1, e: 'Cada diente posterior tiene dos fosas triangulares: una mesial y otra distal.' },
+      { q: '¿En qué diente está presente la cresta oblicua?', o: ['En todos los premolares', 'Solo en el primer molar superior', 'En los caninos inferiores', 'En el segundo molar inferior'], a: 1, e: 'Está formada por la cresta triangular de la cúspide distovestibular y la cresta distal de la cúspide mesiolingual.' },
+      { q: '¿Qué forma de arco dental es frecuente en el maxilar inferior según el temario?', o: ['Oval', 'Parabólica', 'Elíptica', 'En U'], a: 1, e: 'La parabólica es curva y estrecha en la zona anterior, con los posteriores divergentes.' },
+      { q: 'Con el rostro en reposo, ¿cuántos milímetros de los incisivos superiores deberían verse?', o: ['0 mm', '1 a 2 mm', '5 a 6 mm', 'Todos los incisivos y 3 mm de encía'], a: 1, e: 'De 1 a 2 mm en reposo. En la sonrisa plena se ven las coronas de los centrales y hasta 1 mm de encía.' },
+      { q: '¿Cuándo se considera estética una sonrisa plena?', o: ['Cuando se ven las coronas de los incisivos centrales y hasta 1 mm de encía', 'Cuando solo se ven los premolares', 'Cuando no se ve nada de encía', 'Cuando se ven 5 mm de encía'], a: 0, e: 'Así se describe la sonrisa plena estética en el temario.' },
+      { q: '¿Qué caracteriza al rostro dolicofacial?', o: ['Altura superior y anchura inferior al promedio, con musculatura facial débil', 'Altura escasa y gran anchura, con musculatura potente', 'Proporciones uniformes en todos los planos', 'Perfil siempre cóncavo'], a: 0, e: 'En el dolicofacial el perfil óseo es convexo; en el braquifacial es recto o cóncavo.' }
+    ]
+  },
+  {
+    id: '3.1', unit: 3, title: 'Masticación y salivación', pages: 'págs. 33–36',
+    notes: [
+      'Masticación: fragmentación del alimento y mezcla con saliva. Procesos biomecánicos: incisión (bordes incisales), desgarro (caninos) y trituración (molares y premolares). Procesos bioquímicos: formación del bolo e inicio de la digestión.',
+      'Movimiento masticatorio con forma de lágrima: apertura y cierre. El cierre incluye aplastamiento y trituración.',
+      'Contactos deslizantes (en apertura y cierre) y simples (en la máxima intercuspidación).',
+      'Cúspides altas y fosas profundas favorecen un movimiento vertical; dientes aplanados o desgastados, un movimiento más amplio.',
+      'Fuerza de mordida: mayor en varones y en molares (varias veces la de un incisivo). Con dentadura postiza, solo una cuarta parte de la de los dientes naturales.',
+      'Funciones de la saliva: lubricación, fonación, gusto, deglución, cicatrización, acción antibacteriana, neutralización de ácidos y digestión. pH entre 6,5 y 7; un 99 % de agua.',
+      'Control salival: sistema nervioso autónomo, con reflejos incondicionados (quimiorreceptores) y condicionados (olor, vista, recuerdo).',
+      'Hiposalivación: síndrome de Sjögren, radioterapia de cabeza y cuello o ciertos fármacos. Sialorrea (ptialismo): erupción dental, gestación, Parkinson, epilepsia o intoxicaciones.'
+    ],
+    qs: [
+      { q: '¿Qué procesos biomecánicos forman parte de la masticación?', o: ['Trituración (molares y premolares), además de incisión y desgarro', 'Solo la absorción de nutrientes', 'Mezcla con enzimas y formación del bolo', 'Deglución y fonación'], a: 0, e: 'Incisión en los bordes incisales, desgarro en los caninos y trituración en molares y premolares.' },
+      { q: '¿Qué tipo de contacto dental se produce en la máxima intercuspidación?', o: ['Deslizante', 'Simple', 'Lateral', 'Protrusivo'], a: 1, e: 'Los contactos simples se dan en la posición intercuspídea máxima; los deslizantes, en apertura y cierre.' },
+      { q: 'Las cúspides altas y las fosas profundas fomentan un movimiento masticatorio…', o: ['Predominantemente vertical', 'Amplio y lateral', 'Solo protrusivo', 'Siempre irregular'], a: 0, e: 'Los dientes aplanados o desgastados, en cambio, favorecen un movimiento más amplio.' },
+      { q: 'Respecto a la fuerza de mordida máxima…', o: ['Es igual en todas las personas', 'Suele ser mayor en varones y en molares que en incisivos', 'Es mayor en incisivos que en molares', 'Disminuye con la práctica'], a: 1, e: 'La fuerza sobre un molar suele ser varias veces la de un incisivo; además puede aumentar con el ejercicio.' },
+      { q: 'En pacientes con dentadura postiza, la fuerza de masticación respecto a la de dientes naturales es aproximadamente…', o: ['Igual', 'La mitad', 'Una cuarta parte', 'El doble'], a: 2, e: 'Según el temario, es tan solo una cuarta parte.' },
+      { q: '¿Cuál es el pH normal de la saliva según el temario?', o: ['Entre 6,5 y 7, ligeramente ácido', 'Entre 1 y 3', 'Entre 9 y 10', 'Exactamente 7 siempre'], a: 0, e: 'El pH varía entre 5 y 8 en el momento de formación del bolo.' },
+      { q: '¿Qué porcentaje de la saliva es agua?', o: ['Alrededor del 99 %', 'Alrededor del 50 %', 'Alrededor del 90 % (en proteínas)', 'El 100 % (en electrolitos)'], a: 0, e: 'La saliva es un 99 % agua y un 1 % de electrolitos y componentes orgánicos.' },
+      { q: '¿Qué causa patológica puede producir hiposalivación?', o: ['Síndrome de Sjögren o radioterapia de cabeza y cuello', 'La erupción dental', 'La primera mitad del embarazo', 'El olor de los alimentos'], a: 0, e: 'La erupción dental, la gestación y el olor de la comida son causas de hipersalivación (sialorrea), no de hiposalivación.' }
+    ]
+  },
+  {
+    id: '3.2', unit: 3, title: 'Deglución y velo del paladar', pages: 'págs. 36–39',
+    notes: [
+      'La deglución se adquiere desde la octava semana de gestación. Intervienen la cavidad oral, la faringe, la laringe y el esófago.',
+      'Deglución somática (adulto): los dientes estabilizan la mandíbula. Deglución visceral (infantil): la lengua se sitúa entre los arcos hasta que erupcionan los dientes posteriores.',
+      'Si la deglución infantil persiste, puede provocar una mordida abierta anterior.',
+      'Cuatro fases: oral preparatoria y oral propulsiva (voluntarias); faríngea y esofágica (involuntarias).',
+      'En la fase faríngea se detiene la respiración y la epiglotis cierra la glotis. El cierre laríngeo se hace con la epiglotis, los repliegues aritenoepiglóticos y las bandas ventriculares.',
+      'Paladar duro (óseo) y paladar blando (velo: fibromuscular, móvil, con úvula).',
+      'Pilares del velo: palatogloso (anterior) y palatofaríngeo (posterior). Entre ellos está el istmo de las fauces.',
+      'La parálisis del velo produce voz nasal y regurgitación de alimentos hacia la nariz.'
+    ],
+    qs: [
+      { q: 'La deglución del adulto, en la que los dientes estabilizan la mandíbula, se denomina…', o: ['Visceral', 'Somática', 'Refleja', 'Esofágica'], a: 1, e: 'En la deglución infantil (visceral) la mandíbula se estabiliza con la lengua.' },
+      { q: '¿Qué fase es voluntaria y en ella el alimento se acopla al paladar duro para iniciar el movimiento hacia el fondo de la boca?', o: ['Fase oral preparatoria', 'Fase oral propulsiva', 'Fase faríngea', 'Fase esofágica'], a: 1, e: 'Es la segunda fase voluntaria. Cuando el bolo llega a los pilares anteriores se inicia el reflejo de la deglución.' },
+      { q: 'Durante la fase faríngea…', o: ['La respiración se detiene y la epiglotis cierra la glotis', 'La respiración continúa sin cambios', 'El bolo avanza por el esófago', 'Los labios quedan abiertos'], a: 0, e: 'Es una fase involuntaria y controlada neurológicamente; el bolo baja a favor de la gravedad.' },
+      { q: '¿Qué fases de la deglución están bajo control voluntario?', o: ['Las dos primeras: oral preparatoria y oral propulsiva', 'Las dos últimas: faríngea y esofágica', 'Todas', 'Ninguna'], a: 0, e: 'Las dos últimas son involuntarias y están bajo control reflejo.' },
+      { q: 'La persistencia excesiva de la deglución infantil puede dar lugar a…', o: ['Mordida cruzada posterior', 'Mordida abierta anterior', 'Clase III de Kennedy', 'Hipersalivación'], a: 1, e: 'La fuerza de la lengua desplaza los dientes anteriores hacia labial y puede abrir la mordida.' },
+      { q: '¿Desde qué momento se adquiere el mecanismo de la deglución?', o: ['Desde la octava semana de gestación', 'Desde el nacimiento', 'A los 6 años', 'En la pubertad'], a: 0, e: 'Es un mecanismo complejo que se adquiere desde la octava semana de gestación.' },
+      { q: '¿Cuántas veces deglutimos en 24 horas, según el temario?', o: ['590', '59', '5900', '90'], a: 0, e: 'Unas 50 de ellas ocurren durante el sueño.' },
+      { q: 'Si el velo del paladar queda paralizado, es probable que aparezca…', o: ['Voz nasal y regurgitación de alimentos hacia la nariz', 'Hipersalivación', 'Pérdida del gusto', 'Bruxismo'], a: 0, e: 'La musculatura del velo separa la porción nasal de la oral durante la deglución.' }
+    ]
+  },
+  {
+    id: '3.3', unit: 3, title: 'Fonación, respiración y función de la boca', pages: 'págs. 39–42',
+    notes: [
+      'Aparato fonador: fuelle (músculos respiratorios), vibrador (pliegues vocales de la laringe) y resonadores (boca y fosas nasales).',
+      'Articuladores: mandíbula, lengua, labios, velo, dientes y rebordes. El velo baja para los sonidos nasales y se eleva para los orales.',
+      'La boca es el principal resonador: la intensidad es proporcional al área de abertura. Los sonidos graves requieren menos abertura que los agudos.',
+      'Labios horizontales: timbre más claro. Labios circulares: timbre más oscuro.',
+      'Respiración: ventilación, intercambio de gases en los pulmones y utilización del oxígeno en las células.',
+      'Inspiración: contracción del diafragma y los intercostales (presión negativa). Espiración: relajación de los músculos respiratorios.',
+      'Zona de conducción: boca, nariz, faringe, laringe, tráquea, bronquios y bronquiolos terminales. Zona respiratoria: bronquiolos respiratorios y alvéolos.',
+      'La nariz filtra, humedece y calienta el aire; respirar por la boca no lo hace. La hemoglobina transporta O2 y CO2.'
+    ],
+    qs: [
+      { q: 'En el aparato fonador, ¿qué estructura actúa como vibrador?', o: ['Los músculos respiratorios', 'Los pliegues vocales (cuerdas vocales) de la laringe', 'La cavidad nasal', 'La lengua'], a: 1, e: 'Los músculos respiratorios son el fuelle; la boca y la nariz, los resonadores.' },
+      { q: '¿Qué papel tiene la boca en la voz?', o: ['Vibrador', 'Fuelle', 'Principal resonador', 'Órgano de intercambio gaseoso'], a: 2, e: 'La boca adapta su forma y volumen para amplificar y articular el sonido.' },
+      { q: 'Para producir sonidos graves, la abertura de la boca debe ser…', o: ['Mayor que para las notas agudas', 'Menor que para las notas agudas', 'Igual', 'Máxima'], a: 1, e: 'La intensidad depende del área de abertura, pero los graves requieren menos abertura que los agudos.' },
+      { q: 'Si los labios se colocan en forma circular, el timbre de la voz…', o: ['Es más claro', 'Es más oscuro', 'No cambia', 'Se vuelve nasal'], a: 1, e: 'Labios horizontales: timbre más claro; labios circulares: timbre más oscuro.' },
+      { q: '¿Qué función tiene la zona respiratoria?', o: ['Filtrar el aire', 'Intercambio de gases en los bronquiolos respiratorios y alvéolos', 'Conducir el aire hasta la laringe', 'Producir la voz'], a: 1, e: 'La zona de conducción lleva el aire hasta allí; en la respiratoria se intercambian los gases.' },
+      { q: '¿Por qué es más recomendable respirar por la nariz?', o: ['Porque la boca no filtra ni calienta el aire', 'Porque la nariz produce la voz', 'Porque la boca carece de mucosa', 'Porque evita la deglución'], a: 0, e: 'La nariz filtra, humedece y calienta el aire inspirado; la boca es solo un circuito alternativo.' },
+      { q: '¿Qué transportan la hemoglobina de los hematíes?', o: ['Nutrientes', 'Oxígeno y dióxido de carbono', 'Hormonas', 'Saliva'], a: 1, e: 'El CO2 y el O2 circulan unidos a la hemoglobina, una proteína con hierro que está en los glóbulos rojos.' },
+      { q: 'Durante la inspiración, el diafragma y los músculos intercostales…', o: ['Se relajan y generan presión positiva', 'Se contraen y generan presión negativa en el tórax', 'No intervienen', 'Aumentan la salivación'], a: 1, e: 'La presión negativa hace que el aire entre en los pulmones.' }
+    ]
+  },
+  {
+    id: '4.1', unit: 4, title: 'Paciente edéntulo y parcialmente edéntulo', pages: 'págs. 43–48',
+    notes: [
+      'Edentulismo: ausencia de uno o varios dientes por causas congénitas o adquiridas (traumatismos, caries, enfermedad periodontal).',
+      'Total: ausencia de todos los dientes de ambas arcadas. Parcial: uno o varios dientes, sin contar los terceros molares.',
+      'Alteraciones funcionales: masticación (limitada a alimentos líquidos o blandos), fonación, deglución, respiración y músculos faciales.',
+      'Alteraciones morfológicas: reabsorción ósea. Sin dientes, el maxilar superior se reabsorbe de forma centrípeta y la mandíbula, de forma centrífuga.',
+      'Consecuencias personales: afectan a la ATM, la autoestima, la ansiedad y la depresión. La lengua puede hipertrofiarse.',
+      'Brecha: espacio edéntulo en un paciente parcial. Puede provocar migración de dientes (mesialización) e inestabilidad oclusal.',
+      'Clasificación de Kennedy: clase I (brechas posteriores bilaterales), II (posterior unilateral), III (posterior unilateral con diente distal) y IV (ausencia anterior).',
+      'Con brechas múltiples, la brecha más posterior determina la clase.'
+    ],
+    qs: [
+      { q: '¿Qué es el edentulismo total?', o: ['Ausencia de todos los dientes de ambas arcadas', 'Ausencia de los terceros molares', 'Ausencia de un solo diente', 'Ausencia de los dientes temporales'], a: 0, e: 'El edentulismo parcial excluye los terceros molares y se refiere a uno o varios dientes.' },
+      { q: '¿Cuál es la principal alteración morfológica del paciente edéntulo?', o: ['Reabsorción ósea', 'Hipertrofia del paladar', 'Caries', 'Hipersalivación'], a: 0, e: 'Sin dientes, el hueso pierde densidad y volumen.' },
+      { q: 'En el maxilar superior sin dientes, la reabsorción ósea es…', o: ['Centrífuga', 'Centrípeta', 'Nula', 'Solo afecta al cóndilo'], a: 1, e: 'En la mandíbula la reabsorción es centrífuga.' },
+      { q: '¿Cómo se llama el espacio edéntulo de un paciente parcialmente edéntulo?', o: ['Brecha', 'Surco', 'Fosa', 'Cresta'], a: 0, e: 'Brecha es el espacio edéntulo entre dientes remanentes.' },
+      { q: 'Si hay varias brechas, ¿cuál determina la clase de Kennedy?', o: ['La brecha más anterior', 'La brecha más posterior', 'La brecha más grande', 'Todas determinan la clase por igual'], a: 1, e: 'La brecha más posterior determina la clase; el resto de brechas determinan las subdivisiones.' },
+      { q: 'La clase I de Kennedy corresponde a…', o: ['Brechas posteriores bilaterales', 'Brecha posterior unilateral', 'Brecha posterior con diente distal', 'Ausencia anterior'], a: 0, e: 'Clase I: brechas bilaterales en la parte posterior.' },
+      { q: 'La clase IV de Kennedy corresponde a…', o: ['Brecha posterior unilateral', 'Brecha posterior con diente distal', 'Ausencia anterior', 'Edentulismo total'], a: 2, e: 'La clase IV es la ausencia anterior y no tiene subdivisiones.' },
+      { q: 'Según el temario, la ausencia de dientes anteriores produce…', o: ['Hundimiento labial', 'Hundimiento de la mejilla', 'Aumento de la altura facial', 'Mayor fuerza de mordida'], a: 0, e: 'La ausencia de dientes posteriores produce hundimiento de la mejilla y disminución del tercio inferior.' }
+    ]
+  },
+  {
+    id: '4.2', unit: 4, title: 'Prótesis removibles, fijas, sobre implante y mixtas', pages: 'págs. 48–51',
+    notes: [
+      'Prótesis fijas: el paciente no puede retirarlas. Van sobre diente o sobre implante.',
+      'Prótesis removibles: el paciente puede quitarlas y ponerlas. Completas (mucosoportadas, para pacientes totalmente edéntulos) o parciales (dentomucosoportadas).',
+      'Prótesis parcial removible (PPR) o esquelética: estructura metálica con dientes y encía de resina. Las de solo resina son de acrílico.',
+      'Sobredentaduras: removibles con retención en implantes. Implantosoportadas (barra microfresada) o implantomucosoportadas (barra Dolder o Locator).',
+      'Prótesis completa sobre implantes: idealmente 4 implantes por maxilar (en la mandíbula puede bastar con 2).',
+      'Fijas sobre diente: coronas y puentes (recubrimiento total); inlays, onlays y overlays (intracoronarias); carillas (vestibular y borde incisal); perno-muñón (en desuso).',
+      'Fijas sobre implante: cementadas (pilar atornillado y corona cementada) o atornilladas (chimenea para el tornillo). Cerámico-metálicas: 6 implantes en inferior y 8 en superior. Híbrida metal-resina: 6 implantes, menos estética y recambio cada 5–7 años.',
+      'Prótesis mixta: fija más removible metálica, unidas por ataches. Indicada en dientes anteriores con brechas posteriores cuando el paciente quiere estética y no desea o no puede usar implantes.'
+    ],
+    qs: [
+      { q: '¿Qué es una prótesis parcial removible (PPR) o esquelética?', o: ['Una prótesis con estructura metálica sobre la que se asientan dientes y encía de resina', 'Una corona de porcelana', 'Un overlay', 'Una carilla'], a: 0, e: 'Tiene estructura de metal y, sobre ella, los dientes y la encía en resina.' },
+      { q: 'Las prótesis completas se sustentan principalmente en…', o: ['La mucosa (son mucosoportadas)', 'Los dientes remanentes', 'Obligatoriamente en implantes', 'La lengua'], a: 0, e: 'Las parciales, en cambio, son dentomucosoportadas: se apoyan en la mucosa y en dientes.' },
+      { q: '¿Cuántos implantes se recomiendan idealmente para una prótesis completa sobre implantes en el maxilar superior?', o: ['2', '4', '6', '8'], a: 1, e: 'Idealmente 4 en el superior y 4 en el inferior; en la mandíbula puede llevar 2.' },
+      { q: '¿Cuántos implantes necesitan las prótesis fijas cerámico-metálicas en el inferior y en el superior?', o: ['4 en inferior y 6 en superior', '6 en inferior y 8 en superior', '8 en inferior y 10 en superior', '2 en inferior y 4 en superior'], a: 1, e: 'Según el temario: 6 implantes en el inferior y 8 en el superior.' },
+      { q: 'La prótesis híbrida fija de metal-resina…', o: ['Es más estética y duradera que la metal-cerámica', 'Necesita 6 implantes, es menos estética y debe recambiarse cada 5–7 años', 'No necesita implantes', 'Es siempre removible'], a: 1, e: 'Es menos estética y menos duradera; la resina se desgasta y hay que recambiarla.' },
+      { q: 'En una prótesis cementada sobre implante, la corona se fija a…', o: ['Un pilar atornillado al implante', 'El hueso directamente', 'El ligamento periodontal', 'La encía'], a: 0, e: 'El pilar va atornillado al implante y la corona se cementa sobre él.' },
+      { q: '¿Cómo se llama el orificio por el que se introduce el tornillo de fijación de una prótesis atornillada?', o: ['Chimenea', 'Atache', 'Póntico', 'Foramen apical'], a: 0, e: 'Ese orificio, o chimenea, permite introducir el tornillo que ancla la prótesis al implante.' },
+      { q: 'En una prótesis mixta, los ataches…', o: ['Unen la parte fija y la removible, y se retienen por fricción', 'Son los pónticos que sustituyen dientes', 'Son dientes de resina', 'Son tornillos de titanio'], a: 0, e: 'El macho va en las coronas y la hembra en el esquelético; se desgastan con el tiempo.' }
+    ]
+  },
+  {
+    id: '4.3', unit: 4, title: 'Férulas, ortodoncia y normativa', pages: 'págs. 52–56',
+    notes: [
+      'Férula oclusal: superficie oclusal artificial y removible, de acrílico duro termopolimerizable. Sirve para diagnóstico, estabilización, trastornos de la ATM y bruxismo. La introdujo Karolyi en 1901.',
+      'Otras férulas: de blanqueamiento, post-ortodoncia, quirúrgicas (para colocar implantes) y protectores bucales para el deporte.',
+      'Ortodoncia interceptiva: en dentición temporal o mixta. Funcional: ortopedia en edades tempranas. Correctiva: maloclusión consolidada, habitualmente desde los 10–12 años.',
+      'Aparatos removibles: fuerzas intermitentes y más lentas. Aparatos fijos: fuerzas continuas y más rápidas.',
+      'Extraorales: mentonera (frena el crecimiento mandibular), arco extraoral (adelanta el maxilar) y máscara facial (frena el crecimiento maxilar).',
+      'Alineadores invisibles: férulas transparentes que se cambian cada dos semanas aproximadamente, con ataches de composite.',
+      'RD 1591/2009: las prótesis dentales son productos sanitarios a medida de clase I o IIa, sin marcado CE, con declaración de conformidad.',
+      'La declaración se conserva al menos 5 años, o 15 si el producto es implantable. Ley 10/1986 y RD 1594/1994 regulan la profesión de protésico dental.'
+    ],
+    qs: [
+      { q: '¿Con qué material se fabrican las férulas oclusales?', o: ['Acrílico duro termopolimerizable', 'Oro', 'Titanio', 'Cerámica'], a: 0, e: 'Son superficies de acrílico duro termopolimerizable.' },
+      { q: '¿Quién introdujo las férulas oclusales para el tratamiento del bruxismo?', o: ['Karolyi, en 1901', 'Kennedy, al clasificar las brechas', 'Frankel', 'Bimler'], a: 0, e: 'Karolyi las introdujo en 1901 para el tratamiento del bruxismo.' },
+      { q: 'Legalmente, un aparato de ortodoncia…', o: ['No es una prótesis', 'Se considera prótesis y se le aplica la misma legislación', 'Es un producto de clase III', 'No tiene regulación'], a: 1, e: 'El temario indica que, a efectos legales, un aparato de ortodoncia se considera prótesis.' },
+      { q: '¿Cuándo se indica la ortodoncia correctiva?', o: ['Cuando la maloclusión está consolidada y el tratamiento interceptivo no se hizo o no fue suficiente', 'Solo en dentición temporal', 'Solo en mayores de 60 años', 'Nunca, si hay implantes'], a: 0, e: 'Se dirige a corregir una maloclusión consolidada, lo que suele empezar hacia los 10–12 años.' },
+      { q: 'Los aparatos de ortodoncia fijos se caracterizan por…', o: ['Fuerzas intermitentes y más lentas', 'Fuerzas continuas y más rápidas, que el paciente no puede retirar', 'Ser siempre extraorales', 'Ser transparentes'], a: 1, e: 'Van cementados al diente o a microimplantes; los removibles, en cambio, aplican fuerzas intermitentes.' },
+      { q: 'La mentonera de la ortodoncia extraoral…', o: ['Frena el crecimiento de la mandíbula', 'Adelanta el maxilar', 'Frena el crecimiento del maxilar', 'Retrae la lengua'], a: 0, e: 'El arco extraoral adelanta el maxilar, y la máscara facial frena el crecimiento maxilar.' },
+      { q: 'Según el RD 1591/2009, las prótesis dentales son…', o: ['Productos sanitarios a medida, de clase I o IIa, sin marcado CE', 'Productos de serie con marcado CE obligatorio, de clase III', 'Productos sin clasificar', 'Productos de uso exclusivamente hospitalario'], a: 0, e: 'No llevan marcado CE; el fabricante declara su conformidad.' },
+      { q: '¿Durante cuánto tiempo debe conservarse la declaración de conformidad de un producto implantable?', o: ['Al menos 5 años', 'Al menos 15 años', 'Un año', 'Hasta la jubilación del protésico'], a: 1, e: 'Son 5 años en general y 15 años en el caso de productos implantables.' }
+    ]
+  }
+];
+
+/* ===== AMPLIACIÓN: más información y más preguntas (algunas con hueco y 3 opciones) ===== */
+const EXTRA = {
+  '1.1': {
+    notes: [
+      'El occipital, impar, tiene el foramen magno, por donde el encéfalo se conecta con el conducto raquídeo (médula espinal).',
+      'La lámina cribosa del etmoides, en su parte horizontal central, deja pasar las fibras olfativas.'
+    ],
+    qs: [
+      { q: 'El hueso ____ es impar, se sitúa en la parte posterior del cráneo y tiene el foramen magno.', o: ['occipital', 'parietal', 'temporal'], a: 0, e: 'El occipital conecta el encéfalo con el conducto raquídeo a través del foramen magno.' },
+      { q: 'La lámina ____ del etmoides es la zona por donde penetran las fibras olfativas.', o: ['cribosa', 'perpendicular', 'coronal'], a: 0, e: 'Está en la parte horizontal central del etmoides. La lámina perpendicular forma la porción vertical y continúa el tabique nasal.' },
+      { q: 'La mandíbula es el único hueso ____ del macizo craneofacial y se articula con el temporal.', o: ['móvil', 'fijo', 'hioideo'], a: 0, e: 'Es el único hueso móvil; junto al temporal forma la articulación temporomandibular.' },
+      { q: '¿Qué hueso del neurocráneo contiene la cavidad glenoidea donde se articula el cóndilo mandibular?', o: ['Occipital', 'Temporal', 'Frontal', 'Esfenoides'], a: 1, e: 'En el temporal, la cavidad glenoidea (por detrás) y la eminencia (por delante) forman la ATM con el cóndilo.' },
+      { q: '¿Qué huesos forman el tercio posterior del paladar duro?', o: ['Los palatinos', 'Los malares', 'Los nasales', 'Los lagrimales'], a: 0, e: 'Los palatinos forman el tercio posterior del paladar duro, junto a las apófisis palatinas de los maxilares.' },
+      { q: '¿Qué huesos pares se unen entre sí por la sutura sagital?', o: ['Los parietales', 'Los frontales', 'Los occipitales', 'Los temporales'], a: 0, e: 'Los parietales son pares y están unidos entre sí por la sutura sagital.' }
+    ]
+  },
+  '1.2': {
+    notes: [
+      'Al abrir la boca, el cóndilo rota dentro de la cavidad; con la apertura máxima se traslada fuera de ella, junto con el disco.',
+      'La cápsula articular tiene una cara interna recubierta por la membrana sinovial, y los ligamentos laterales limitan los movimientos de la articulación.'
+    ],
+    qs: [
+      { q: 'El disco articular tiene forma de lente ____ y amortigua las presiones de la articulación.', o: ['bicóncava', 'convexa', 'plana'], a: 0, e: 'Es bicóncava: estrecha en el centro y engrosada en sus extremos.' },
+      { q: 'El movimiento de ____ es el de bisagra: el cóndilo gira sin salir de la cavidad glenoidea.', o: ['rotación', 'traslación', 'lateralidad'], a: 0, e: 'Con la rotación la mandíbula desciende unos 25 mm; con la traslación, el cóndilo sale de la cavidad.' },
+      { q: 'La ATM es una diartrosis ____, porque cada lado tiene un cóndilo que se articula con la fosa.', o: ['bicondílea', 'monocondílea', 'fibrosa'], a: 0, e: 'Es una diartrosis bicondílea: articulación sinovial con movimiento, bilateral y simétrica.' },
+      { q: '¿Qué líquido reduce la fricción entre las superficies articulares de la ATM?', o: ['Líquido sinovial', 'Saliva', 'Plasma', 'Líquido cefalorraquídeo'], a: 0, e: 'La membrana sinovial de la cápsula produce el líquido sinovial, que reduce la fricción.' },
+      { q: '¿Qué nervio inerva la zona bilaminar o tejido retrodiscal de la ATM?', o: ['Auriculotemporal', 'Facial', 'Hipogloso', 'Neumogástrico'], a: 0, e: 'Es una rama del trigémino (V par), por eso esta zona es muy sensible e inflamable.' },
+      { q: '¿Qué movimiento de lateralidad mínimo debe permitir la mandíbula?', o: ['8 mm', '1,5 mm', '25 mm', '40–50 mm'], a: 0, e: 'La lateralidad es de al menos 8 mm. La protrusión llega a 1,5 mm.' }
+    ]
+  },
+  '1.3': {
+    notes: [
+      'Los músculos de la mímica recubren el esqueleto facial y se agrupan por zonas: labios, comisuras y mejillas.',
+      'Los suprahioideos e infrahioideos actúan juntos en la deglución: unos elevan el hioides y otros lo descienden o lo fijan.'
+    ],
+    qs: [
+      { q: 'El músculo ____ se origina en la línea oblicua externa, se inserta en la comisura bucal y desciende la comisura (expresión de tristeza).', o: ['triangular de los labios', 'risorio', 'buccinador'], a: 0, e: 'El triangular de los labios desplaza la comisura hacia fuera y hacia abajo.' },
+      { q: 'El músculo ____ eleva la mandíbula, la lateraliza y la protruye.', o: ['pterigoideo interno', 'pterigoideo externo', 'temporal'], a: 0, e: 'El pterigoideo interno tiene una inserción mayor en la lámina pterigoidea lateral y eleva el maxilar inferior.' },
+      { q: 'El músculo ____ es impar, rodea los labios y sirve para cerrar la boca, silbar, soplar y succionar.', o: ['orbicular de los labios', 'buccinador', 'cigomático mayor'], a: 0, e: 'El orbicular de los labios se divide en una porción superior y otra inferior.' },
+      { q: '¿Qué músculo del suelo de la boca eleva el hioides y el suelo de la boca, y ayuda a la deglución?', o: ['Milohioideo', 'Omohioideo', 'Tirohioideo', 'Esternocleidomastoideo'], a: 0, e: 'El milohioideo forma la porción principal del suelo de la boca.' },
+      { q: '¿Qué músculo infrahioideo eleva la laringe cuando el hioides está fijo?', o: ['Tirohioideo', 'Estilohioideo', 'Geniohioideo', 'Digástrico'], a: 0, e: 'El tirohioideo se origina en el cartílago tiroides y se inserta en el hioides.' },
+      { q: '¿Qué estructura envuelve al músculo temporal?', o: ['La aponeurosis temporal', 'La cápsula de la ATM', 'La fascia cervical', 'La membrana sinovial'], a: 0, e: 'El temporal ocupa la fosa temporal en forma de abanico y está envuelto por la aponeurosis temporal.' }
+    ]
+  },
+  '2.1': {
+    notes: [
+      'La línea alba es una variante normal, pero en pacientes con mucha tensión psíquica puede estar más marcada y, a veces, presentar lesiones por mordisco.',
+      'Las fóveas palatinas son depresiones cerca de la línea de vibración. Junto con las muescas pterigomaxilares, marcan el borde posterior de una dentadura superior.'
+    ],
+    qs: [
+      { q: 'El conducto de ____ procede de la glándula parótida y desemboca en la mejilla, frente al primer y segundo molar superior.', o: ['Stenon', 'Wharton', 'Eustaquio'], a: 0, e: 'El de Stenon sale de la parótida; el de Wharton, de las carúnculas submandibulares, bajo la lengua.' },
+      { q: 'Las ____ son dos depresiones situadas a cada lado de la línea media, muy cerca de la línea de vibración.', o: ['fóveas palatinas', 'papilas incisivas', 'rugosidades palatinas'], a: 0, e: 'Se forman por agrupaciones de glándulas salivales menores.' },
+      { q: 'El tercio posterior del paladar duro está formado por el hueso ____.', o: ['palatino', 'vómer', 'malar'], a: 0, e: 'Los dos tercios anteriores son la apófisis horizontal del maxilar; el tercio posterior, el palatino.' },
+      { q: '¿En qué cara de la lengua se encuentran las papilas gustativas?', o: ['En la cara dorsal o superior', 'En la cara inferior, junto al frenillo', 'En la raíz, junto a la epiglotis', 'En el ápice, junto a los incisivos'], a: 0, e: 'La mucosa especializada de la cara dorsal contiene las papilas gustativas.' },
+      { q: '¿Qué estructura situada bajo la lengua puede formar varices?', o: ['Las venas raninas', 'El conducto de Stenon', 'El velo del paladar', 'La línea alba'], a: 0, e: 'Las venas raninas están bajo la lengua, junto a las glándulas sublinguales y submandibulares.' },
+      { q: '¿Qué variante normal de la mucosa yugal aparece a la altura del plano oclusal?', o: ['Línea alba', 'Línea de vibración', 'Rafe palatino', 'Fóvea palatina'], a: 0, e: 'Es una alteración blanquecina y ligeramente elevada, debida a la diferencia de presiones entre el vestíbulo y la cavidad oral.' }
+    ]
+  },
+  '2.2': {
+    notes: [
+      'Los arcos dentales tienen tres segmentos: uno anterior, de canino a canino, y dos posteriores, del primer premolar al tercer molar de cada lado.',
+      'Cara vestibular: en sentido vertical hay tercio mesial, medio y lingual o palatino; en sentido horizontal, tercio oclusal o incisal, medio y cervical o gingival.'
+    ],
+    qs: [
+      { q: 'En el sistema FDI, el primer dígito indica el ____ al que pertenece el diente.', o: ['cuadrante', 'tipo', 'lóbulo'], a: 0, e: 'El primer dígito es el cuadrante (1 a 4 en permanentes; 5 a 8 en temporales) y el segundo, la posición.' },
+      { q: 'En el sistema ADA, los dientes temporales se nombran con ____ mayúsculas, de la A a la T.', o: ['letras', 'números', 'símbolos'], a: 0, e: 'La A es el segundo molar superior derecho y la T, el segundo molar inferior derecho.' },
+      { q: 'Un diente tiene ____ caras desde el punto de vista tridimensional.', o: ['cinco', 'tres', 'cuatro'], a: 0, e: 'Son vestibular, lingual o palatina, mesial, distal y oclusal o incisal.' },
+      { q: '¿Cuántos segmentos comprende un arco dental?', o: ['Tres: uno anterior y dos posteriores', 'Dos: uno anterior y uno posterior', 'Cuatro: uno por cuadrante', 'Cinco: uno por lóbulo'], a: 0, e: 'El segmento anterior va de canino a canino; los posteriores, del primer premolar al tercer molar de cada lado.' },
+      { q: '¿Qué forma de arco tiene la porción anterior casi recta y los posteriores paralelos entre sí?', o: ['En U', 'Oval', 'Parabólica', 'Elíptica'], a: 0, e: 'En forma de U, la zona anterior es casi recta y los posteriores son paralelos.' },
+      { q: '¿Qué caras de un diente son las interproximales?', o: ['Mesial y distal', 'Vestibular y lingual', 'Oclusal e incisal', 'Vestibular y oclusal'], a: 0, e: 'Son las caras laterales del diente, las que miran hacia los dientes vecinos.' }
+    ]
+  },
+  '2.3': {
+    notes: [
+      'Dentina esclerótica: se forma en la pared interna de los túbulos a lo largo de la vida, de forma lenta y progresiva.',
+      'El cemento pertenece a la vez a los tejidos dentarios y a los periodontales, porque forma parte de la raíz y ayuda a anclar el diente.'
+    ],
+    qs: [
+      { q: 'El ligamento periodontal ancla el diente y actúa como ____ de fuerzas.', o: ['amortiguador', 'conductor', 'aislante'], a: 0, e: 'Además nutre al diente, lo regenera y percibe el dolor y la presión.' },
+      { q: 'La dentina es secretada por los ____ a través de sus túbulos.', o: ['odontoblastos', 'ameloblastos', 'cementoblastos'], a: 0, e: 'Los ameloblastos forman el esmalte y los cementoblastos, el cemento.' },
+      { q: 'El esmalte lo forman los ____, que lo organizan en prismas.', o: ['ameloblastos', 'odontoblastos', 'fibroblastos'], a: 0, e: 'El esmalte es el tejido más duro del organismo y solo está en la corona.' },
+      { q: '¿Qué tipo de dentina se forma antes de la erupción dental?', o: ['Primaria', 'Secundaria', 'Terciaria', 'Esclerótica'], a: 0, e: 'La dentina primaria es la que se forma antes de que el diente erupcione.' },
+      { q: '¿Qué función tiene la encía dentro del periodonto?', o: ['Protección', 'Anclaje', 'Producción de saliva', 'Percepción del gusto'], a: 0, e: 'La encía protege; el ligamento periodontal, el cemento y el hueso alveolar anclan el diente.' },
+      { q: '¿Cuál es el espesor aproximado del esmalte en los dientes temporales?', o: ['1 mm', '5 mm', '0,1 mm', '3 mm'], a: 0, e: 'Es mucho más fino que en los permanentes, por eso se desgasta más.' }
+    ]
+  },
+  '2.4': {
+    notes: [
+      'La cresta marginal es un engrosamiento del esmalte a lo largo de los ángulos linguoproximales de los dientes anteriores; en los posteriores forma los límites de la superficie oclusal.',
+      'Cada cúspide presenta cuatro crestas que se irradian desde su punta: mesial, vestibular, distal y lingual.'
+    ],
+    qs: [
+      { q: 'Los ____ son proyecciones de esmalte en los bordes incisales de dientes anteriores jóvenes.', o: ['mamelones', 'tubérculos', 'lóbulos'], a: 0, e: 'Se desgastan con la masticación y no están presentes en un adulto.' },
+      { q: 'La fosa ____ es la concavidad situada en el centro de la superficie oclusal de los molares.', o: ['central', 'lingual', 'triangular'], a: 0, e: 'Las fosas triangulares están junto a las crestas marginales; las linguales, en la cara lingual de los anteriores.' },
+      { q: 'En el rostro ____, la altura es escasa, la anchura es grande y la musculatura facial es potente.', o: ['braquifacial', 'dolicofacial', 'mesofacial'], a: 0, e: 'El dolicofacial tiene más altura que anchura y musculatura facial débil.' },
+      { q: '¿Qué cresta se extiende por la superficie lingual de la mayoría de los caninos, desde el cíngulo a la cúspide?', o: ['Cresta lingual', 'Cresta marginal', 'Cresta oblicua', 'Cresta transversal'], a: 0, e: 'Es la cresta de esmalte de la cara lingual del canino.' },
+      { q: '¿Qué cresta resulta de unir una cresta triangular vestibular con otra lingual, atravesando la superficie oclusal?', o: ['Cresta transversal', 'Cresta oblicua', 'Cresta marginal', 'Cresta cuspídea'], a: 0, e: 'La cresta transversal atraviesa la superficie oclusal de un diente posterior en sentido linguovestibular.' },
+      { q: '¿Qué símbolo del sistema Palmer indica el cuadrante?', o: ['Un ángulo formado por dos líneas', 'Un número del 1 al 8', 'Una letra de la A a la E', 'Un punto central'], a: 0, e: 'En Palmer, el cuadrante se representa con un ángulo y el diente, con un número o una letra.' }
+    ]
+  },
+  '3.1': {
+    notes: [
+      'La masticación empieza con pocos contactos dentales; a medida que el bolo se fragmenta aumentan, y justo antes de deglutir hay contacto en cada movimiento.',
+      'La fuerza de mordida aumenta hasta la adolescencia y puede desarrollarse con la práctica; una dieta con alimentos duros la refuerza.'
+    ],
+    qs: [
+      { q: 'La saliva tiene un pH ____ entre 6,5 y 7.', o: ['ligeramente ácido', 'básico', 'muy ácido'], a: 0, e: 'Según el temario, es ligeramente ácido y varía entre 5 y 8 al formarse el bolo.' },
+      { q: 'El control de la secreción salival depende del sistema nervioso ____, a través de reflejos.', o: ['autónomo', 'somático', 'voluntario'], a: 0, e: 'Los reflejos salivares incondicionados y condicionados son regulados por el sistema nervioso autónomo.' },
+      { q: 'En la masticación, los procesos ____ incluyen la incisión, el desgarro y la trituración.', o: ['biomecánicos', 'bioquímicos', 'digestivos'], a: 0, e: 'Los bioquímicos son la mezcla con la saliva y la formación del bolo.' },
+      { q: '¿Cuál de estos síntomas es propio de la hiposalivación?', o: ['Sensación de boca seca', 'Babeo continuo', 'Necesidad de deglutir constantemente', 'Aumento de la secreción salival'], a: 0, e: 'Entre los síntomas de la hiposalivación figuran la sensación de boca seca y la necesidad de beber.' },
+      { q: '¿Qué causa fisiológica puede producir sialorrea?', o: ['La erupción dental', 'El síndrome de Sjögren', 'La radioterapia de cabeza y cuello', 'La deshidratación severa'], a: 0, e: 'La erupción dental es una causa fisiológica de sialorrea; el Sjögren, la radioterapia y la deshidratación se asocian a hiposalivación.' },
+      { q: '¿Qué tipo de contacto dental se da en apertura y cierre de la masticación?', o: ['Deslizante', 'Simple', 'Intercuspídeo máximo', 'Protrusivo'], a: 0, e: 'Los contactos deslizantes se producen cuando los planos inclinados de las cúspides pasan unos sobre otros.' }
+    ]
+  },
+  '3.2': {
+    notes: [
+      'Durante la deglución, los labios están cerrados y sellan la cavidad oral, y los dientes se colocan en máxima intercuspidación para estabilizar la mandíbula.',
+      'Al hablar y masticar se produce más saliva, así que se degluten más veces que en reposo: unas 590 veces en 24 horas.'
+    ],
+    qs: [
+      { q: 'Durante la deglución, los ____ están cerrados y sellan la cavidad oral.', o: ['labios', 'pilares', 'úvulas'], a: 0, e: 'El sellado labial impide que el bolo se escape hacia fuera durante la deglución.' },
+      { q: 'En la deglución infantil, la mandíbula se estabiliza colocando la ____ entre los arcos dentarios o las encías.', o: ['lengua', 'epiglotis', 'úvula'], a: 0, e: 'Esta deglución se mantiene hasta que salen los dientes posteriores.' },
+      { q: 'La cavidad nasal y la oral se separan parcialmente por el ____, una estructura móvil.', o: ['velo del paladar', 'paladar duro', 'hioides'], a: 0, e: 'El velo se eleva durante la deglución y separa las porciones nasal y oral de la faringe.' },
+      { q: '¿Qué estructura cuelga del borde posterior del velo del paladar?', o: ['La úvula palatina', 'La epiglotis', 'El cartílago tiroides', 'La amígdala palatina'], a: 0, e: 'La úvula es una pequeña prolongación carnosa del borde posterior del velo.' },
+      { q: '¿Qué estructura cierra la glotis durante la fase faríngea?', o: ['La epiglotis', 'La úvula', 'El hioides', 'La lengua'], a: 0, e: 'La epiglotis, con los repliegues aritenoepiglóticos y las bandas ventriculares, cierra la laringe durante el paso del bolo.' },
+      { q: '¿Cuántas fases tiene la deglución?', o: ['Cuatro', 'Dos', 'Tres', 'Cinco'], a: 0, e: 'Oral preparatoria, oral propulsiva, faríngea y esofágica. Las dos primeras son voluntarias.' }
+    ]
+  },
+  '3.3': {
+    notes: [
+      'La voz se produce al pasar el aire por la glotis, que hace vibrar los pliegues vocales. Su tensión y su grosor determinan la frecuencia de vibración.',
+      'La nariz tiene tres cornetes que forman meatos por donde pasa el aire; la mucosa olfativa, de color amarillo, contiene los receptores del olfato.'
+    ],
+    qs: [
+      { q: 'La ____ es el principal resonador de la voz, porque adapta su forma y su volumen al sonido.', o: ['boca', 'nariz', 'laringe'], a: 0, e: 'La boca es el principal resonador y el sonido sale al ambiente por ella.' },
+      { q: 'El centro respiratorio se encuentra en la parte ____ del cerebro.', o: ['inferior', 'superior', 'anterior'], a: 0, e: 'Regula la respiración de forma autónoma, sin control voluntario.' },
+      { q: 'La ____ es un tubo cartilaginoso de forma irregular que une la faringe con la tráquea.', o: ['laringe', 'epiglotis', 'pleura'], a: 0, e: 'Mantiene permeables las vías aéreas y permite la propagación de los sonidos.' },
+      { q: '¿Qué cartílago de la laringe es el más prominente?', o: ['Tiroides', 'Cricoides', 'Epiglotis', 'Aritenoides'], a: 0, e: 'El tiroides tiene forma triangular y es el más prominente de los cartílagos laríngeos.' },
+      { q: '¿Cuál es el músculo más potente de la respiración, según el temario?', o: ['Diafragma', 'Intercostales', 'Esternocleidomastoideo', 'Pectoral mayor'], a: 0, e: 'El diafragma es el músculo más potente; junto con los intercostales tira de los pulmones para dilatarlos.' },
+      { q: '¿En qué parte de la vía aérea se produce el intercambio de gases?', o: ['En la zona respiratoria (bronquiolos respiratorios y alvéolos)', 'En la zona de conducción (tráquea)', 'En la nariz', 'En la laringe'], a: 0, e: 'La zona de conducción solo transporta el aire; el intercambio se produce en la zona respiratoria.' }
+    ]
+  },
+  '4.1': {
+    notes: [
+      'Sin dientes, el hueso alveolar desaparece. En la mandíbula, la pérdida puede afectar también al hueso basal, sobre todo en la parte posterior.',
+      'Tras una extracción, el ancho del hueso puede disminuir un 25 % durante el primer año y la altura unos 4 mm el año siguiente.'
+    ],
+    qs: [
+      { q: 'En el paciente totalmente edéntulo, la masticación solo puede hacerse con alimentos ____ y blandos.', o: ['líquidos', 'duros', 'crudos'], a: 0, e: 'Sin dientes la masticación desaparece; si la hay, se limita a alimentos líquidos o blandos.' },
+      { q: 'Tras una extracción, el ancho del hueso puede disminuir un ____ durante el primer año.', o: ['25 %', '5 %', '50 %'], a: 0, e: 'Según el temario, la anchura ósea baja un 25 % el primer año; la altura pierde unos 4 mm el siguiente.' },
+      { q: 'Un paciente con edentulismo ____ ha perdido todos los dientes de ambas arcadas.', o: ['total', 'parcial', 'unilateral'], a: 0, e: 'El edentulismo parcial afecta a uno o varios dientes, sin contar los terceros molares.' },
+      { q: '¿Qué alteración funcional aparece en el paciente edéntulo y se compensa con la lengua?', o: ['La deglución', 'La visión', 'La audición', 'El olfato'], a: 0, e: 'Al no haber sellado labial correcto, la lengua compensa; también puede aparecer respiración oral.' },
+      { q: '¿Qué ocurre con los dientes antagonistas cuando se pierde un diente?', o: ['Se extruyen buscando a su homólogo', 'Se intruyen', 'Se vuelven más firmes', 'No cambian nunca'], a: 0, e: 'Los antagonistas tienden a extruirse, lo que altera el plano oclusal.' },
+      { q: '¿Cuál es la consecuencia de la migración dental en un paciente parcialmente edéntulo?', o: ['Inestabilidad oclusal y pérdida de eficacia masticatoria', 'Mayor fuerza de mordida', 'Mejor estética siempre', 'Aumento de la altura facial'], a: 0, e: 'La mesialización de los dientes adyacentes a la brecha provoca inestabilidad oclusal.' }
+    ]
+  },
+  '4.2': {
+    notes: [
+      'Las prótesis fijas cerámico-metálicas llevan una mesoestructura de metal sobre la que se carga la porcelana para ganar estética.',
+      'En las mixtas, los retenedores intracoronarios son rígidos y se recomiendan en las clases III, IV y VI de Kennedy; los extracoronarios son resilientes y se usan en las clases I y II.'
+    ],
+    qs: [
+      { q: 'Las prótesis ____ son aquellas que el paciente puede quitarse y ponerse por sí mismo.', o: ['removibles', 'fijas', 'unitarias'], a: 0, e: 'Las removibles pueden ser completas o parciales; las fijas no se pueden retirar.' },
+      { q: 'Las prótesis parciales son ____, porque se sustentan en la mucosa y en los dientes remanentes.', o: ['dentomucosoportadas', 'mucosoportadas', 'implantosoportadas'], a: 0, e: 'Las completas son mucosoportadas: se apoyan solo en la mucosa.' },
+      { q: 'Una sobredentadura apoyada en una barra microfresada se denomina ____.', o: ['implantosoportada', 'implantomucosoportada', 'mucosoportada'], a: 0, e: 'Si la barra es Dolder o Locator, la sobredentadura es implantomucosoportada.' },
+      { q: '¿Qué prótesis fija sustituye solo la corona anatómica y parece un diente natural?', o: ['Unitaria tipo I', 'Unitaria tipo II', 'Unitaria tipo III', 'Prótesis híbrida'], a: 0, e: 'La tipo II reproduce parte de la raíz y la tipo III sustituye tejido blando además de la corona.' },
+      { q: '¿Qué tipo de prótesis combina una parte fija y otra removible metálica unidas por ataches?', o: ['Mixta', 'Híbrida', 'Sobredentadura', 'Parcial de resina'], a: 0, e: 'Los ataches permiten unir la parte removible a la fija, y se retienen por fricción.' },
+      { q: '¿Por qué no se aconseja la prótesis híbrida a pacientes con mala higiene?', o: ['Porque queda espacio entre la mucosa y la sobreestructura', 'Porque la resina se disuelve con la saliva', 'Porque necesita 8 implantes', 'Porque es removible'], a: 0, e: 'Además, la resina se desgasta y la prótesis debe recambiarse cada 5–7 años.' }
+    ]
+  },
+  '4.3': {
+    notes: [
+      'Los protectores bucales protegen los dientes durante determinados ejercicios físicos y deportes. Las férulas de blanqueamiento son finas y siguen la anatomía dental.',
+      'La ortodoncia interceptiva no descarta una corrección posterior si aparece otra anomalía. La correctiva dura entre año y medio y tres años.'
+    ],
+    qs: [
+      { q: 'La ortodoncia ____ se aplica durante la dentición temporal o mixta y no descarta una corrección posterior.', o: ['interceptiva', 'correctiva', 'quirúrgica'], a: 0, e: 'Corrige alteraciones incipientes y hábitos anormales que pueden interferir en el crecimiento.' },
+      { q: 'Los alineadores invisibles se cambian aproximadamente cada ____ semanas.', o: ['dos', 'seis', 'diez'], a: 0, e: 'Se van cambiando a medida que se quieren hacer distintos movimientos.' },
+      { q: 'Las prótesis dentales son productos sanitarios ____, fabricados según la prescripción de un odontólogo.', o: ['a medida', 'de serie', 'desechables'], a: 0, e: 'Están destinados a un paciente determinado; por eso no llevan marcado CE, sino declaración de conformidad.' },
+      { q: '¿Qué normativa regula la profesión de protésico dental?', o: ['Ley 10/1986 y Real Decreto 1594/1994', 'Real Decreto 1591/2009', 'Solo la ley de publicidad sanitaria', 'Ninguna normativa específica'], a: 0, e: 'Definen su ámbito, sus competencias y la separación entre clínica y laboratorio. El RD 1591/2009 regula los productos sanitarios.' },
+      { q: '¿Qué documento debe acompañar a las prótesis de clase IIa?', o: ['Una copia de la declaración de conformidad', 'El marcado CE', 'Un certificado de esterilización', 'Un informe de radiología'], a: 0, e: 'La copia debe acompañar al producto cuando su clasificación es IIa, IIb o III.' },
+      { q: '¿Para qué se usa una férula quirúrgica?', o: ['Para colocar implantes en una posición correcta', 'Para blanquear los dientes', 'Para proteger los dientes durante el deporte', 'Para frenar el crecimiento mandibular'], a: 0, e: 'Sirve de guía para colocar los implantes en la posición adecuada.' }
+    ]
+  }
+};
+TOPICS.forEach(t => {
+  const ex = EXTRA[t.id] || {};
+  t.notes = t.notes.concat(ex.notes || []);
+  t.qs = t.qs.concat(ex.qs || []);
+});
+
+/* ===== DERIVADOS: banco de preguntas, exámenes mixtos y utilidades ===== */
+const ALL = [];
+TOPICS.forEach(t => t.qs.forEach((x, i) => ALL.push({ id: t.id + '-' + (i + 1), tid: t.id, unit: t.unit, q: x.q, o: x.o, a: x.a, e: x.e })));
+/* Reparte la respuesta correcta por las cuatro posiciones (A, B, C, D) de forma uniforme */
+const seen = {};
+ALL.forEach(x => {
+  const len = x.o.length;
+  seen[len] = (seen[len] || 0) + 1;
+  const target = (seen[len] - 1) % len;
+  const correct = x.o[x.a];
+  const others = x.o.filter((_, k) => k !== x.a);
+  x.o = [...others.slice(0, target), correct, ...others.slice(target)];
+  x.a = target;
+});
+const BY_ID = {};
+ALL.forEach(x => { BY_ID[x.id] = x; });
+
+function mulberry32(seed) {
+  return function () {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffle(arr, seed) {
+  const r = mulberry32(seed);
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+/* Preguntas de una unidad intercaladas entre sus puntos (1.1, 1.2, 1.3, 1.1, ...) */
+function unitPool(u) {
+  const ts = TOPICS.filter(t => t.unit === u);
+  const n = Math.max(...ts.map(t => t.qs.length));
+  const out = [];
+  for (let i = 0; i < n; i++) ts.forEach(t => { const x = BY_ID[t.id + '-' + (i + 1)]; if (x) out.push(x); });
+  return out;
+}
+/* Cada examen toma bloques disjuntos de cada unidad: 12 + 14 + 12 + 12 = 50 preguntas */
+const EXAM_K = { 1: 12, 2: 14, 3: 12, 4: 12 };
+const EXAMS = [0, 1, 2].map(e => {
+  let list = [];
+  [1, 2, 3, 4].forEach(u => { list = list.concat(shuffle(unitPool(u), 31 * u + 7).slice(e * EXAM_K[u], (e + 1) * EXAM_K[u])); });
+  return shuffle(list, 7919 * (e + 1));
+});
+</script>
+
+<script>
+/* ===== APLICACIÓN ===== */
+const STORE_KEY = 'diseno-protesis-dental-v1';
+let S = { studied: {}, mastered: {}, fails: {}, exams: {}, theme: null };
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); } catch (_) {}
+function persist() { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (_) {} }
+
+const app = document.getElementById('app');
+const VIEWS = ['temario', 'tests', 'examenes', 'repaso', 'fallos'];
+let view = 'temario';
+let unitFilter = 0;
+let timer = null;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const fmt2 = n => n.toFixed(2).replace('.', ',');
+/* Preguntas de hueco: la frase lleva ____ y la respuesta es una de las opciones */
+const hasBlank = x => /_{4,}/.test(x.q);
+const qHTML = x => esc(x.q).replace(/_{4,}/, '<span class="blank" aria-label="hueco"></span>');
+const completed = x => esc(x.q).replace(/_{4,}/, '<b>' + esc(x.o[x.a]) + '</b>');
+const fmtTime = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+const keysOn = obj => Object.keys(obj).filter(k => obj[k] && BY_ID[k]);
+const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark' ||
+  (document.documentElement.getAttribute('data-theme') !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+
+function setStats() {
+  document.getElementById('tot-q').textContent = ALL.length;
+  document.getElementById('tot-t').textContent = TOPICS.length;
+  document.getElementById('st-m').textContent = keysOn(S.mastered).length;
+  document.getElementById('st-s').textContent = TOPICS.filter(t => S.studied[t.id]).length;
+  document.getElementById('badge-fails').textContent = keysOn(S.fails).length;
+}
+
+function applyTheme() {
+  if (S.theme) document.documentElement.setAttribute('data-theme', S.theme);
+  else document.documentElement.removeAttribute('data-theme');
+  document.getElementById('theme').textContent = isDark() ? 'Modo claro' : 'Modo oscuro';
+}
+document.getElementById('theme').onclick = () => {
+  S.theme = isDark() ? 'light' : 'dark';
+  persist(); applyTheme();
+};
+
+function go(v) {
+  view = v;
+  clearInterval(timer);
+  document.querySelectorAll('.tabs a').forEach(a => {
+    const on = a.dataset.view === v;
+    a.classList.toggle('on', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  ({ temario: viewTemario, tests: viewTests, examenes: viewExams, repaso: viewRepaso, fallos: viewFallos })[v]();
+  setStats();
+}
+document.querySelectorAll('.tabs a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const v = a.dataset.view;
+    if (location.hash.slice(1) === v) go(v); else location.hash = v;
+  });
+});
+window.addEventListener('hashchange', () => {
+  const h = location.hash.slice(1);
+  go(VIEWS.includes(h) ? h : 'temario');
+});
+
+/* ----- Temario ----- */
+function progressCard() {
+  const done = TOPICS.filter(t => S.studied[t.id]).length;
+  return `<div class="bar"><span style="width:${(done / TOPICS.length) * 100}%"></span></div>
+          <p>${done} de ${TOPICS.length} puntos marcados como repasados</p>`;
+}
+function topicCard(t) {
+  return `
+  <details class="topic" id="t-${t.id}">
+    <summary>
+      <span class="tnum">${t.id}</span>
+      <span class="ttitle">${esc(t.title)}</span>
+      <span class="tmeta">${t.qs.length} preguntas · ${esc(t.pages)}</span>
+    </summary>
+    <div class="topic-body">
+      <ul class="notes">${t.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
+      <div class="topic-foot">
+        <label class="check"><input type="checkbox" data-study="${t.id}" ${S.studied[t.id] ? 'checked' : ''}> Punto repasado</label>
+        <button class="btn ghost" type="button" data-test="${t.id}">Hacer test del punto (${t.qs.length})</button>
+      </div>
+    </div>
+  </details>`;
+}
+function viewTemario() {
+  app.innerHTML = `
+    <section class="head-row">
+      <h2>Temario por puntos</h2>
+      <p>Esquemas con los conceptos clave de cada punto. Marca el punto cuando lo hayas repasado y pasa al test.</p>
+    </section>
+    <div class="filters" role="group" aria-label="Filtrar por unidad">
+      ${[0, 1, 2, 3, 4].map(u => `<button class="chip ${unitFilter === u ? 'on' : ''}" type="button" data-u="${u}" aria-pressed="${unitFilter === u}">${u ? 'Unidad ' + u : 'Todas'}</button>`).join('')}
+    </div>
+    <div class="progress-card" id="prog">${progressCard()}</div>
+    ${[1, 2, 3, 4].filter(u => !unitFilter || u === unitFilter).map(u => `
+      <section class="unit">
+        <h3 class="unit-title"><span class="unit-n">Unidad ${u}</span>${esc(UNITS[u])}</h3>
+        ${TOPICS.filter(t => t.unit === u).map(topicCard).join('')}
+      </section>`).join('')}`;
+
+  app.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { unitFilter = +b.dataset.u; viewTemario(); setStats(); });
+  app.querySelectorAll('input[data-study]').forEach(cb => cb.onchange = () => {
+    const id = cb.dataset.study;
+    if (cb.checked) S.studied[id] = true; else delete S.studied[id];
+    persist(); setStats();
+    document.getElementById('prog').innerHTML = progressCard();
+  });
+  app.querySelectorAll('[data-test]').forEach(b => b.onclick = () => {
+    const t = TOPICS.find(x => x.id === b.dataset.test);
+    startPractice(ALL.filter(x => x.tid === t.id), `Punto ${t.id} · ${t.title}`, () => go('temario'));
+  });
+}
+
+/* ----- Tests por tema ----- */
+function masteredIn(list) { return list.filter(x => S.mastered[x.id]).length; }
+function viewTests() {
+  app.innerHTML = `
+    <section class="head-row">
+      <h2>Tests por tema</h2>
+      <p>Responde y verás al instante si acertaste, con la explicación. Los aciertos cuentan como «dominadas» y los fallos pasan a «Mis fallos».</p>
+    </section>
+    ${[1, 2, 3, 4].map(u => {
+      const pool = unitPool(u);
+      return `
+      <section class="unit">
+        <h3 class="unit-title"><span class="unit-n">Unidad ${u}</span>${esc(UNITS[u])}</h3>
+        ${TOPICS.filter(t => t.unit === u).map(t => {
+          const qs = ALL.filter(x => x.tid === t.id);
+          return `
+          <div class="test-row">
+            <div><span class="tnum">${t.id}</span> <strong>${esc(t.title)}</strong>
+              <div class="muted small">${qs.length} preguntas · ${masteredIn(qs)} dominadas</div></div>
+            <button class="btn primary" type="button" data-start="${t.id}">Empezar</button>
+          </div>`;
+        }).join('')}
+        <div class="test-row full">
+          <div><strong>Test completo de la Unidad ${u}</strong>
+            <div class="muted small">${pool.length} preguntas de todos sus puntos, mezcladas · ${masteredIn(pool)} dominadas</div></div>
+          <button class="btn" type="button" data-unit="${u}">Empezar</button>
+        </div>
+      </section>`;
+    }).join('')}`;
+
+  app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => {
+    const t = TOPICS.find(x => x.id === b.dataset.start);
+    startPractice(ALL.filter(x => x.tid === t.id), `Punto ${t.id} · ${t.title}`, () => go('tests'));
+  });
+  app.querySelectorAll('[data-unit]').forEach(b => b.onclick = () => {
+    const u = +b.dataset.unit;
+    startPractice(unitPool(u), `Test completo · Unidad ${u}`, () => go('tests'));
+  });
+}
+
+/* ----- Runner de práctica (con corrección inmediata) ----- */
+function reviewItem(x, chosen) {
+  const yours = chosen === undefined ? '' :
+    `<p class="ry">Tu respuesta: ${chosen === null ? '(sin responder)' : esc(x.o[chosen])}</p>`;
+  return `<article class="rev">
+    <p class="meta">Unidad ${x.unit} · ${x.tid}</p>
+    <p class="rq">${qHTML(x)}</p>
+    ${yours}
+    <p class="ra">Correcta: ${esc(x.o[x.a])}</p>
+    <p class="re">${esc(x.e)}</p>
+  </article>`;
+}
+function startPractice(list, title, back) {
+  let i = 0, right = 0;
+  const wrong = [];
+  const total = list.length;
+
+  const render = () => {
+    const x = list[i];
+    app.innerHTML = `
+      <section class="runner">
+        <div class="runner-top">
+          <button class="link" type="button" id="back">← Volver</button>
+          <span class="pill">${esc(title)}</span>
+        </div>
+        <div class="bar thin"><span style="width:${(i / total) * 100}%"></span></div>
+        <p class="muted small" style="margin-top:8px">Pregunta ${i + 1} de ${total} · Unidad ${x.unit} · Punto ${x.tid}</p>
+        <h2 class="qtext">${qHTML(x)}</h2>
+        <div class="opts">
+          ${x.o.map((t, k) => `<button class="opt" type="button" data-k="${k}"><span class="letter">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`).join('')}
+        </div>
+        <div class="fb" id="fb" hidden></div>
+        <div class="actions"><button class="btn primary" type="button" id="next" hidden>${i + 1 < total ? 'Siguiente' : 'Ver resultado'}</button></div>
+      </section>`;
+    document.getElementById('back').onclick = back;
+    app.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.k));
+  };
+
+  const answer = k => {
+    const x = list[i];
+    const ok = k === x.a;
+    app.querySelectorAll('.opt').forEach((b, j) => {
+      b.disabled = true;
+      if (j === x.a) b.classList.add('ok');
+      else if (j === k) b.classList.add('bad');
+    });
+    if (ok) { right++; S.mastered[x.id] = true; delete S.fails[x.id]; }
+    else { wrong.push(x); S.fails[x.id] = true; delete S.mastered[x.id]; }
+    persist(); setStats();
+
+    const fb = document.getElementById('fb');
+    fb.hidden = false;
+    fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+    fb.innerHTML = `<strong>${ok ? 'Correcto.' : 'Incorrecto.'}</strong> ${ok ? '' : `La respuesta correcta es: <b>${esc(x.o[x.a])}</b>. `}${esc(x.e)}${hasBlank(x) ? `<span class="complete">Frase completa: ${completed(x)}</span>` : ''}`;
+    const next = document.getElementById('next');
+    next.hidden = false;
+    next.onclick = () => { i++; if (i < total) render(); else finish(); };
+  };
+
+  const finish = () => {
+    const pct = Math.round((right / total) * 100);
+    const msg = pct >= 90 ? 'Muy bien: este tema está dominado.'
+      : pct >= 70 ? 'Vas bien. Repasa los fallos antes de seguir.'
+      : 'Vuelve al temario y repasa los puntos antes de repetir.';
+    app.innerHTML = `
+      <section class="runner">
+        <div class="runner-top">
+          <button class="link" type="button" id="back">← Volver</button>
+          <span class="pill">${esc(title)}</span>
+        </div>
+        <div class="result">
+          <p class="big">${right} <span>/ ${total}</span></p>
+          <p class="muted">${pct} % de aciertos. ${msg}</p>
+        </div>
+        ${wrong.length ? `<h3>Para repasar</h3>${wrong.map(x => reviewItem(x, undefined)).join('')}`
+          : '<p class="ok-note">Sin fallos en este test.</p>'}
+        <div class="actions">
+          <button class="btn primary" type="button" id="again">Repetir test</button>
+          <button class="btn ghost" type="button" id="back2">Volver</button>
+        </div>
+      </section>`;
+    document.getElementById('back').onclick = back;
+    document.getElementById('back2').onclick = back;
+    document.getElementById('again').onclick = () => startPractice(list, title, back);
+    setStats();
+  };
+
+  render();
+}
+
+/* ----- Exámenes mixtos ----- */
+function viewExams() {
+  app.innerHTML = `
+    <section class="head-row">
+      <h2>Exámenes mixtos</h2>
+      <p>Tres exámenes de 50 preguntas tipo test que combinan las cuatro unidades. Tienes 60 minutos. No hay penalización por fallo y la nota se calcula sobre 10. La corrección aparece al entregar.</p>
+    </section>
+    <div class="exam-grid">
+      ${EXAMS.map((list, e) => {
+        const r = S.exams[e];
+        const mix = [1, 2, 3, 4].map(u => `U${u}: ${list.filter(x => x.unit === u).length}`).join(' · ');
+        return `
+        <article class="exam-card">
+          <p class="eyebrow">Examen ${e + 1}</p>
+          <h3>50 preguntas · 60 min</h3>
+          <p class="muted small">${mix}</p>
+          <div class="exam-foot">
+            ${r ? `<span><span class="score">${fmt2(r.score)} / 10</span><br><span class="muted small">Último intento: ${new Date(r.date).toLocaleDateString('es-ES')}</span></span>`
+                : '<span class="muted small">Sin hacer</span>'}
+            <button class="btn primary" type="button" data-exam="${e}">${r ? 'Repetir' : 'Empezar'}</button>
+          </div>
+        </article>`;
+      }).join('')}
+    </div>`;
+  app.querySelectorAll('[data-exam]').forEach(b => b.onclick = () => runExam(+b.dataset.exam));
+}
+
+function runExam(e) {
+  const list = EXAMS[e];
+  const answers = {};
+  let left = 60 * 60;
+  let done = false;
+
+  app.innerHTML = `
+    <section class="runner">
+      <div class="runner-top">
+        <button class="link" type="button" id="back">← Volver a exámenes</button>
+        <span class="pill">Examen ${e + 1}</span>
+      </div>
+      <div class="exam-bar">
+        <span class="clock" id="clock">${fmtTime(left)}</span>
+        <span class="muted small" id="count">0 de ${list.length} respondidas</span>
+        <button class="btn primary" type="button" id="submit">Entregar examen</button>
+      </div>
+      <ol class="exam-list">
+        ${list.map((x, i) => `
+          <li class="exam-q" id="q${i}">
+            <p class="meta">Pregunta ${i + 1} · Unidad ${x.unit} · Punto ${x.tid}</p>
+            <h3>${qHTML(x)}</h3>
+            <div class="opts">
+              ${x.o.map((t, k) => `<button class="opt" type="button" data-i="${i}" data-k="${k}"><span class="letter">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`).join('')}
+            </div>
+          </li>`).join('')}
+      </ol>
+      <div class="actions"><button class="btn primary" type="button" id="submit2">Entregar examen</button></div>
+    </section>`;
+
+  document.getElementById('back').onclick = () => go('examenes');
+  app.querySelectorAll('.exam-q .opt').forEach(b => b.onclick = () => {
+    const i = +b.dataset.i;
+    answers[i] = +b.dataset.k;
+    document.querySelectorAll(`#q${i} .opt`).forEach(o => o.classList.toggle('sel', o === b));
+    document.getElementById('count').textContent = Object.keys(answers).length + ' de ' + list.length + ' respondidas';
+  });
+  document.getElementById('submit').onclick = () => grade('');
+  document.getElementById('submit2').onclick = () => grade('');
+
+  const clock = document.getElementById('clock');
+  timer = setInterval(() => {
+    left--;
+    clock.textContent = fmtTime(Math.max(left, 0));
+    clock.classList.toggle('warn', left <= 300);
+    if (left <= 0) grade('Se acabó el tiempo.');
+  }, 1000);
+
+  function grade(note) {
+    if (done) return;
+    done = true;
+    clearInterval(timer);
+    let correct = 0;
+    const perUnit = { 1: [0, 0], 2: [0, 0], 3: [0, 0], 4: [0, 0] };
+    const wrongs = [];
+    list.forEach((x, i) => {
+      perUnit[x.unit][1]++;
+      if (answers[i] === x.a) {
+        correct++; perUnit[x.unit][0]++;
+        S.mastered[x.id] = true; delete S.fails[x.id];
+      } else {
+        wrongs.push({ x, chosen: answers[i] === undefined ? null : answers[i] });
+        S.fails[x.id] = true; delete S.mastered[x.id];
+      }
+    });
+    const score = correct * 10 / list.length;
+    S.exams[e] = { score, correct, date: Date.now() };
+    persist(); setStats();
+    const unanswered = list.length - Object.keys(answers).length;
+
+    app.innerHTML = `
+      <section class="runner">
+        <div class="runner-top">
+          <button class="link" type="button" id="back">← Volver a exámenes</button>
+          <span class="pill">Examen ${e + 1}</span>
+        </div>
+        ${note ? `<p class="muted" style="margin-top:8px">${esc(note)}</p>` : ''}
+        <div class="result">
+          <p class="big">${fmt2(score)} <span>/ 10</span></p>
+          <p class="muted">${correct} de ${list.length} correctas${unanswered ? ' · ' + unanswered + ' sin responder' : ''}</p>
+        </div>
+        <h3>Diagnóstico por unidad</h3>
+        <div style="margin-top:8px">
+          ${[1, 2, 3, 4].map(u => {
+            const [c, t] = perUnit[u];
+            return `<div class="diag"><span>Unidad ${u} · ${esc(UNITS[u])}</span>
+              <div class="bar thin"><span style="width:${t ? (c / t) * 100 : 0}%"></span></div><b>${c}/${t}</b></div>`;
+          }).join('')}
+        </div>
+        ${wrongs.length ? `<h3 style="margin-top:26px">Revisión de fallos</h3>${wrongs.map(w => reviewItem(w.x, w.chosen)).join('')}`
+          : '<p class="ok-note">Examen perfecto.</p>'}
+        <div class="actions"><button class="btn primary" type="button" id="again">Repetir examen</button></div>
+      </section>`;
+    document.getElementById('back').onclick = () => go('examenes');
+    document.getElementById('again').onclick = () => runExam(e);
+  }
+}
+
+/* ----- Repaso express (tarjetas) ----- */
+let deck = [], idx = 0, flipped = false, cardUnit = 0;
+function viewRepaso() {
+  deck = shuffle(ALL.filter(x => !cardUnit || x.unit === cardUnit), Date.now() % 100000);
+  idx = 0; flipped = false;
+  renderCard();
+}
+function renderCard() {
+  const filters = `<div class="filters" role="group" aria-label="Filtrar tarjetas por unidad">
+      ${[0, 1, 2, 3, 4].map(u => `<button class="chip ${cardUnit === u ? 'on' : ''}" type="button" data-cu="${u}" aria-pressed="${cardUnit === u}">${u ? 'Unidad ' + u : 'Todas'}</button>`).join('')}
+    </div>`;
+  const head = `<section class="head-row">
+      <h2>Repaso express</h2>
+      <p>Lee la pregunta, piensa la respuesta y pulsa la tarjeta para comprobarla. Repite las que no sepas.</p>
+    </section>`;
+  if (!deck.length) {
+    app.innerHTML = `${head}${filters}
+      <div class="empty"><p><strong>Has repasado todas las tarjetas.</strong></p>
+      <p class="muted small" style="margin:6px 0 14px">Baraja otra vez para empezar de nuevo.</p>
+      <button class="btn primary" type="button" id="reshuffle">Barajar</button></div>`;
+  } else {
+    const x = deck[idx];
+    app.innerHTML = `${head}${filters}
+      <div class="flash-wrap">
+        <button class="flash ${flipped ? 'flipped' : ''}" type="button" id="card" aria-label="Voltear tarjeta">
+          <span class="flash-in">
+            <span class="face front">
+              <span class="tag">Unidad ${x.unit} · ${x.tid}</span>
+              <span class="ftext">${qHTML(x)}</span>
+              <span class="hint">Pulsa la tarjeta para ver la respuesta</span>
+            </span>
+            <span class="face back">
+              <span class="tag">Respuesta</span>
+              <span class="ftext">${hasBlank(x) ? completed(x) : esc(x.o[x.a])}</span>
+              <span class="fexp">${esc(x.e)}</span>
+            </span>
+          </span>
+        </button>
+        <p class="muted small" style="margin-top:12px">Tarjeta ${idx + 1} de ${deck.length}</p>
+        <div class="actions" style="justify-content:center">
+          <button class="btn ghost" type="button" id="later">Repetir más tarde</button>
+          <button class="btn primary" type="button" id="know">La sé</button>
+        </div>
+        <div style="margin-top:14px"><button class="link" type="button" id="reshuffle">Barajar</button></div>
+      </div>`;
+    document.getElementById('card').onclick = () => {
+      flipped = !flipped;
+      document.getElementById('card').classList.toggle('flipped', flipped);
+    };
+    document.getElementById('later').onclick = () => {
+      deck.push(deck.splice(idx, 1)[0]);
+      if (idx >= deck.length) idx = 0;
+      flipped = false; renderCard();
+    };
+    document.getElementById('know').onclick = () => {
+      deck.splice(idx, 1);
+      if (idx >= deck.length) idx = 0;
+      flipped = false; renderCard();
+    };
+  }
+  const rs = document.getElementById('reshuffle');
+  if (rs) rs.onclick = viewRepaso;
+  app.querySelectorAll('[data-cu]').forEach(b => b.onclick = () => { cardUnit = +b.dataset.cu; viewRepaso(); });
+}
+
+/* ----- Mis fallos ----- */
+function viewFallos() {
+  const list = keysOn(S.fails).map(id => BY_ID[id]);
+  app.innerHTML = `
+    <section class="head-row">
+      <h2>Mis fallos</h2>
+      <p>Preguntas que has fallado en tests y exámenes. Desaparecen cuando las aciertas.</p>
+    </section>
+    ${list.length ? `
+      <div class="actions start">
+        <button class="btn primary" type="button" id="rep">Repasar ${list.length} ${list.length === 1 ? 'fallo' : 'fallos'}</button>
+        <button class="btn ghost" type="button" id="clear">Vaciar lista</button>
+      </div>
+      ${list.map(x => reviewItem(x, undefined)).join('')}`
+      : `<div class="empty"><p><strong>No tienes fallos guardados.</strong></p>
+         <p class="muted small" style="margin-top:6px">Cuando falles una pregunta en un test o un examen, aparecerá aquí.</p></div>`}`;
+  const rep = document.getElementById('rep');
+  if (rep) rep.onclick = () => startPractice(list, 'Repaso de fallos', () => go('fallos'));
+  const clr = document.getElementById('clear');
+  if (clr) clr.onclick = () => { S.fails = {}; persist(); go('fallos'); };
+}
+
+/* ----- Arranque ----- */
+applyTheme();
+const startView = location.hash.slice(1);
+go(VIEWS.includes(startView) ? startView : 'temario');
+</script>
+
+</body>
+</html>
