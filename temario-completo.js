@@ -166,6 +166,7 @@ ${figs(fig('buccinador.jpg', 'Buccinador'))}
 
 '2.1': `
 <p><b>Cavidad oral</b>: entrada del aparato digestivo, de la cara interna de los labios al <b>istmo de las fauces</b>. Funciones: masticación, deglución, fonación y respiración.</p>
+${fig('cavidad-oral.svg', 'Cavidad oral vista de frente (esquema)')}
 <table>
   <tbody>
     <tr><td><b>Labios</b></td><td>Pliegues musculomembranosos (sup. e inf.) con inserción de músculos de la mímica. Siempre: <b>bermellón, arco de Cupido, comisuras, surco del filtrum</b>.</td></tr>
@@ -268,6 +269,7 @@ ${fig('arcos.svg', 'Formas de arco')}
 </table>
 
 <h4>Dientes temporales</h4>
+${fig('temporal-permanente.svg', 'Temporal frente a permanente')}
 <p>Mastican, <b>guardan el espacio</b> de los permanentes, estimulan el crecimiento de los maxilares y establecen las relaciones intermaxilares y neuromusculares.</p>
 <ul class="tight">
   <li>Coronas más pequeñas; <b>más anchas que altas</b>.</li>
@@ -284,6 +286,7 @@ ${fig('arcos.svg', 'Formas de arco')}
 <p>Por raíces: <b>uni-</b> (1), <b>bi-</b> (2) y <b>multirradiculares</b> (3+). Por función: <b>incisivos, caninos, premolares, molares</b>.</p>
 
 <h4>Elementos de la corona</h4>
+${fig('corona-elementos.svg', 'Elementos de la cara oclusal de un molar')}
 <table>
   <tbody>
     <tr><td><b>Lóbulos</b></td><td>Grandes divisiones separadas por surcos de desarrollo: <b>4</b> (incisivos, caninos, premolares, 2.os molares) o <b>5</b> (1.os molares).</td></tr>
@@ -346,6 +349,7 @@ ${fig('rostros.svg', 'Tipos de rostro')}
 </ul>
 
 <h4>Saliva</h4>
+${fig('glandulas-salivales.svg', 'Glándulas salivales mayores y sus conductos')}
 <p>Lubrica, ayuda a hablar, saborear y tragar, cicatriza, es antibacteriana, neutraliza ácidos, sirve para diagnóstico e inicia la digestión.</p>
 <dl class="kv">
   <dt>pH</dt><dd><b>6,5–7</b>; con el bolo, 5–8.</dd>
@@ -371,6 +375,7 @@ ${fig('rostros.svg', 'Tipos de rostro')}
   <li>Al tragar: <b>labios cerrados</b> y dientes en <b>máxima intercuspidación</b> → mandíbula fija para que los hioideos muevan el hioides.</li>
 </ul>
 ${flow('<b>Oral preparatoria</b> (voluntaria)<br>masticar hasta formar el bolo; labios sellados', '<b>Oral propulsiva</b> (voluntaria)<br>la lengua empuja el bolo contra el paladar; al tocar los pilares se dispara el reflejo', '<b>Faríngea</b> (refleja)<br>se para la respiración; la <b>epiglotis cierra la glotis</b>; 3 esfínteres: epiglotis, repliegues aritenoepiglóticos, bandas ventriculares', '<b>Esofágica</b> (refleja)<br>esfínter esofágico superior → esófago → esfínter inferior → estómago')}
+${fig('deglucion-fases.svg', 'Recorrido del bolo en las 4 fases')}
 <p class="callout">≈ <b>590 degluciones al día</b>, ≈ <b>50 durmiendo</b>.</p>
 
 <h5>Adulta e infantil</h5>
@@ -393,6 +398,7 @@ ${flow('<b>Oral preparatoria</b> (voluntaria)<br>masticar hasta formar el bolo; 
 
 '3.3': `
 <h4>Fonación</h4>
+${fig('aparato-fonador.svg', 'Aparato fonador: fuelle, vibrador y resonadores')}
 <p>Producción de la voz; el aparato fonador funciona como un todo.</p>
 ${flow('<b>Fuelle</b><br>músculos respiratorios: presión del aire', '<b>Vibrador</b><br>pliegues vocales de la laringe: grosor y tensión → frecuencia', '<b>Resonadores</b><br>boca (principal) y nariz: amplifican')}
 <ul>
@@ -554,6 +560,7 @@ ${fig('restauraciones.svg', 'Inlay, onlay, overlay, corona y carilla')}
     <tr><td>Elementos</td><td colspan="2"><b>Activos</b> (generan fuerza: resortes, arcos, tornillos) y <b>pasivos</b> (la transmiten)</td></tr>
   </tbody>
 </table>
+${fig('ortodoncia-aparatos.svg', 'Aparatos de ortodoncia y férula')}
 <p><b>Extraorales</b> (horas indicadas): <b>mentonera</b> frena la mandíbula · <b>arco extraoral</b> adelanta el maxilar · <b>máscara facial</b> frena el maxilar.</p>
 <p><b>Alineadores</b> (p. ej. Invisalign): férulas transparentes que se cambian <b>cada ≈ 2 semanas</b>, con <b>ataches</b> de composite (y botones, microimplantes o elásticos). Cómodos e higiénicos; hay que llevarlos casi todo el día y son caros.</p>
 
