@@ -2,7 +2,7 @@
 
 Página de estudio con el temario por puntos, tests con corrección inmediata, repaso express en tarjetas, una lista de fallos y seis exámenes mixtos de 50 preguntas tipo test (sin preguntas repetidas entre ellos).
 
-Cada punto recoge todos los contenidos del 1.er trimestre escritos de forma breve y con palabras propias (`temario-completo.js`): tablas, pasos numerados, esquemas propios (`img/*.svg`), imágenes 3D de Anatomography y vídeos de YouTube relacionados, que se cargan al pulsarlos. El banco tiene 512 preguntas: las originales más las de `preguntas-extra.js`.
+Cada punto recoge todos los contenidos del 1.er trimestre escritos de forma breve y con palabras propias (`temario-completo.js`): tablas, pasos numerados, esquemas propios (`img/*.svg`), imágenes 3D de Anatomography y vídeos de YouTube relacionados, que se cargan al pulsarlos. El banco tiene 561 preguntas: las originales más las de `preguntas-extra.js` y `preguntas-foto.js`.
 
 Incluye 83 preguntas con imagen (planos, huesos, ATM, músculos, cavidad oral, partes del diente, FDI, caras, Kennedy, prótesis, deglución, fonación, ortodoncia…): 34 de tipo «¿qué es esto?» y el resto en `preguntas-foto.js`. Tienen su propio «Test de imágenes» y se reparten entre los seis exámenes mixtos sin repetirse (13–15 por examen).
 
