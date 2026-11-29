@@ -309,6 +309,45 @@ main { padding-block: 26px 48px; min-height: 60vh; }
 .full table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .full th, .full td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
 .full th { background: var(--accent-soft); font-weight: 700; }
+/* Temario visual: fotos, esquemas, pasos y vídeos */
+.full .figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 12px 0 16px; }
+.full .fig { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px; text-align: center; }
+.full .fig img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: contain; border-radius: 6px; }
+.full .figs .fig img { height: 120px; }
+.full .fig figcaption { font-size: 12.5px; font-weight: 600; color: #3b4a46; margin-top: 6px; }
+.full > .fig { max-width: 720px; margin: 12px auto 16px; }
+.full .split { display: grid; grid-template-columns: 1fr minmax(220px, 320px); gap: 16px; align-items: start; }
+.full .split .fig { margin-top: 8px; }
+.full .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 8px 0; }
+.full .cols > div { background: var(--surface-2); border-radius: 10px; padding: 4px 14px 8px; }
+.full .mini { margin: 8px 0 2px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); }
+.full ul.tight li { margin: 1px 0; }
+.full .flow { list-style: none; counter-reset: st; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 10px 0 14px; }
+.full .flow li { counter-increment: st; position: relative; flex: 1 1 120px; margin: 0; background: var(--accent-soft); border-radius: 10px; padding: 8px 10px 8px 34px; font-size: 14px; line-height: 1.35; }
+.full .flow li::before { content: counter(st); position: absolute; left: 8px; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.full .kv { display: grid; grid-template-columns: minmax(110px, max-content) 1fr; gap: 6px 14px; margin: 8px 0 12px; }
+.full .kv dt { font-weight: 700; color: var(--accent); }
+.full .kv dd { margin: 0; }
+.full .risk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin: 8px 0 14px; }
+.full .risk { border-radius: 12px; padding: 10px 12px; background: var(--surface-2); border-top: 4px solid var(--accent); font-size: 14px; }
+.full .risk p { margin: 4px 0; }
+.full .risk .prev { font-size: 13px; color: var(--muted); }
+.full .risk.r-qui { border-top-color: #b7791f; } .full .risk.r-mec { border-top-color: #3b6fb6; }
+.full .risk.r-ter { border-top-color: var(--bad); } .full .risk.r-erg { border-top-color: var(--pop); }
+.full ul.checks { list-style: none; padding-left: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 14px; }
+.full ul.checks li::before { content: "✓ "; color: var(--ok); font-weight: 800; }
+.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 8px; }
+.vid { display: flex; flex-direction: column; gap: 6px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+.vthumb, .vframe { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
+.vthumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s ease; }
+.vid:hover .vthumb img { transform: scale(1.03); }
+.vplay { position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; transform: translate(-50%, -50%); border-radius: 10px; background: rgba(230, 63, 127, .92); }
+.vplay::after { content: ""; position: absolute; left: 22px; top: 11px; border-left: 14px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+.vframe iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vtitle { font-size: 13.5px; font-weight: 600; line-height: 1.3; color: inherit; }
+.vid.playing { grid-column: 1 / -1; }
+@media (max-width: 640px) { .full .split { grid-template-columns: 1fr; } .full .kv { grid-template-columns: 1fr; } .full .kv dt { margin-top: 6px; } }
+.full .credit { font-size: 11.5px; color: var(--muted); margin: -8px 0 12px; }
 .topic-foot {
   display: flex;
   flex-wrap: wrap;
@@ -1280,9 +1319,14 @@ function topicCard(t) {
       <span class="tmeta">${t.qs.length} preguntas · ${esc(t.pages)}</span>
     </summary>
     <div class="topic-body">
-      <p class="sec-label">Ideas clave</p>
-      <ul class="notes">${t.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
-      ${t.full ? `<p class="sec-label">Temario ampliado</p><div class="full">${t.full.replace(/<table>/g, '<div class="tbl"><table>').replace(/<\/table>/g, '</table></div>')}</div>` : ''}
+      ${t.full ? `<div class="full">${t.full.replace(/<table>/g, '<div class="tbl"><table>').replace(/<\/table>/g, '</table></div>')}</div>`
+               : `<ul class="notes">${t.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`}
+      ${typeof VIDEOS !== 'undefined' && VIDEOS[t.id] ? `<p class="sec-label">Vídeos</p>
+      <div class="videos">${VIDEOS[t.id].map(([id, title]) => `
+        <button class="vid" type="button" data-yt="${id}" aria-label="Reproducir vídeo: ${esc(title)}">
+          <span class="vthumb"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true"></span></span>
+          <span class="vtitle">${esc(title)}</span>
+        </button>`).join('')}</div>` : ''}
       <div class="topic-foot">
         <label class="check"><input type="checkbox" data-study="${t.id}" ${S.studied[t.id] ? 'checked' : ''}> Punto repasado</label>
         <button class="btn ghost" type="button" data-test="${t.id}">Hacer test del punto (${t.qs.length})</button>
@@ -1294,7 +1338,7 @@ function viewTemario() {
   app.innerHTML = `
     <section class="head-row">
       <h2>Temario por puntos</h2>
-      <p>Cada punto trae las ideas clave y, debajo, el temario ampliado con todos los datos del 1.er trimestre (tablas incluidas). Marca el punto cuando lo hayas repasado y pasa al test.</p>
+      <p>Todos los datos del 1.er trimestre escritos cortos y sin relleno, con esquemas, imágenes y vídeos. Marca el punto cuando lo hayas repasado y pasa al test.</p>
     </section>
     <div class="filters" role="group" aria-label="Filtrar por unidad">
       ${[0, 1, 2, 3, 4].map(u => `<button class="chip ${unitFilter === u ? 'on' : ''}" type="button" data-u="${u}" aria-pressed="${unitFilter === u}">${u ? 'Unidad ' + u : 'Todas'}</button>`).join('')}
@@ -1312,6 +1356,13 @@ function viewTemario() {
     if (cb.checked) S.studied[id] = true; else delete S.studied[id];
     persist(); setStats();
     document.getElementById('prog').innerHTML = progressCard();
+  });
+  app.querySelectorAll('[data-yt]').forEach(b => b.onclick = () => {
+    const wrap = document.createElement('div');
+    wrap.className = 'vid playing';
+    wrap.innerHTML = `<span class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" title="${b.getAttribute('aria-label')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></span>
+      <a class="vtitle" href="https://www.youtube.com/watch?v=${b.dataset.yt}" target="_blank" rel="noopener">${b.querySelector('.vtitle').textContent} ↗</a>`;
+    b.replaceWith(wrap);
   });
   app.querySelectorAll('[data-test]').forEach(b => b.onclick = () => {
     const t = TOPICS.find(x => x.id === b.dataset.test);
