@@ -623,6 +623,7 @@ main { padding-block: 26px 48px; min-height: 60vh; }
 
 <script src="temario-completo.js"></script>
 <script src="preguntas-extra.js"></script>
+<script src="preguntas-foto.js"></script>
 <script>
 /* ===== CONTENIDO: temario, preguntas y reglas de los exámenes ===== */
 const UNITS = {
@@ -1177,6 +1178,7 @@ const PHOTO_QS = {
 Object.keys(PHOTO_QS).forEach(id => { const t = TOPICS.find(x => x.id === id); if (t) t.qs = t.qs.concat(PHOTO_QS[id]); });
 /* Preguntas ampliadas y temario ampliado (preguntas-extra.js y temario-completo.js). Se añaden al final para no cambiar los id de las preguntas existentes. */
 if (typeof EXTRA_QS !== 'undefined') Object.keys(EXTRA_QS).forEach(id => { const t = TOPICS.find(x => x.id === id); if (t) t.qs = t.qs.concat(EXTRA_QS[id]); });
+if (typeof MORE_PHOTO_QS !== 'undefined') Object.keys(MORE_PHOTO_QS).forEach(id => { const t = TOPICS.find(x => x.id === id); if (t) t.qs = t.qs.concat(MORE_PHOTO_QS[id]); });
 if (typeof FULL !== 'undefined') TOPICS.forEach(t => { if (FULL[t.id]) t.full = FULL[t.id]; });
 
 /* ===== DERIVADOS: banco de preguntas, exámenes mixtos y utilidades ===== */
@@ -1229,8 +1231,12 @@ const EXAMS = Array.from({ length: N_EXAMS }, (_, e) => e).map(e => {
   Object.keys(EXAM_K).map(Number).forEach(u => {
     const pool = shuffle(unitPool(u), 31 * u + 7);
     const pics = pool.filter(x => x.img), rest = pool.filter(x => !x.img);
-    const np = Math.min(Math.floor(pics.length / N_EXAMS), EXAM_K[u]), nr = EXAM_K[u] - np;
-    list = list.concat(pics.slice(e * np, (e + 1) * np), rest.slice(e * nr, (e + 1) * nr));
+    /* Todas las preguntas con imagen se reparten entre los exámenes (por turnos), sin repetirse */
+    const owner = i => (i + 5 * u) % N_EXAMS;  /* el turno empieza en un examen distinto en cada unidad */
+    const myPics = pics.filter((_, i) => owner(i) === e).slice(0, EXAM_K[u]);
+    const before = pics.filter((_, i) => owner(i) < e).length;
+    const restBefore = e * EXAM_K[u] - Math.min(before, e * EXAM_K[u]);
+    list = list.concat(myPics, rest.slice(restBefore, restBefore + EXAM_K[u] - myPics.length));
   });
   return shuffle(list, 7919 * (e + 1));
 });

@@ -4,7 +4,7 @@ Página de estudio con el temario por puntos, tests con corrección inmediata, r
 
 Cada punto recoge todos los contenidos del 1.er trimestre escritos de forma breve y con palabras propias (`temario-completo.js`): tablas, pasos numerados, esquemas propios (`img/*.svg`), imágenes 3D de Anatomography y vídeos de YouTube relacionados, que se cargan al pulsarlos. El banco tiene 512 preguntas: las originales más las de `preguntas-extra.js`.
 
-Incluye 34 preguntas con imagen del tipo «¿qué es esto?» (planos, huesos, ATM, músculos, partes del diente, nomenclatura FDI, caras del diente y clases de Kennedy), con su propio «Test de imágenes». Cada examen mixto lleva 4 preguntas con imagen.
+Incluye 83 preguntas con imagen (planos, huesos, ATM, músculos, cavidad oral, partes del diente, FDI, caras, Kennedy, prótesis, deglución, fonación, ortodoncia…): 34 de tipo «¿qué es esto?» y el resto en `preguntas-foto.js`. Tienen su propio «Test de imágenes» y se reparten entre los seis exámenes mixtos sin repetirse (13–15 por examen).
 
 Los esquemas en `img/*.svg` son de elaboración propia. Las imágenes `img/maxilar.jpg`, `img/cigomatico.jpg`, `img/esfenoides.jpg`, `img/masetero.jpg`, `img/temporal.jpg` y `img/buccinador.jpg` proceden de Anatomography (BodyParts3D, © The Database Center for Life Science) vía Wikimedia Commons, con licencia CC BY-SA 2.1 JP.
 
